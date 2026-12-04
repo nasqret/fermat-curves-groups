@@ -244,3 +244,13 @@ file's index.
 - KaTeX's JavaScript, CSS and licences were read in full;
 - the 20 KaTeX fonts were decoded: standard TrueType tables only, no metadata or private blocks, nothing appended;
 - the Bangers and Inter files are byte-identical to the ones already published.
+
+**Published.**
+- The private artifact is at version 6, with 41 files.
+- The commit `45bb7bd` is pushed.
+- With the user's approval, `/fermat` was redeployed.
+  - All 41 files on the server are byte-identical to the build.
+  - A live render in headless Chrome requests only the homesite, typesets 162 formulas with KaTeX, misses no canvas
+    formula and logs nothing.
+- The old STIX and Greek Inter font files are still in the server folder, because the deploy's rsync never deletes.
+  Nothing references them.

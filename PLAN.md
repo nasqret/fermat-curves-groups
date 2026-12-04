@@ -34,7 +34,7 @@
 5. Optional: decompose the Jacobian of the quintic (genus 6), as was done for k = 4.
 6. **The public page at /fermat** (https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/): live since 2026-12-04.
    - Redeploy with `make deploy` (target in the untracked `.deploy.mk`), only with the user's go-ahead.
-   - **Pending:** the live page still has the old lab and the old fonts. Redeploy when the user says so.
+   - Redeployed on 2026-12-04 with the rebuilt lab and the TeX typesetting (the user's go-ahead).
    - The video for X: `make video` → `dist/fermat-curve-fight.mp4`. Still to check: the share preview once the link is posted.
    - **Pending:** re-render the video with the TeX formulas. The render needs about 1 GiB of free disk, and the
      disk was full on 2026-12-04, so `dist/` holds no video now.
