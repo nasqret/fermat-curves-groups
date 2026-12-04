@@ -30,6 +30,6 @@ papers in full, watch the crossover estimates, undisclosed attacks) are the firs
 - [x] `FACTS.md` § Attack cost table: the Euclid unit is "bit operations", as in § k = 1 (fixed 4 December 2026).
 - [ ] After any change to `FACTS.md`, re-sync the vault: every note's `source` names a `FACTS.md` heading.
 - [x] The rebuilt lab and the TeX typesetting are on the public page (redeployed 4 December 2026).
-- [ ] Re-render the video for X with `make video`. It needs about 1 GiB of free disk.
+- [x] Re-render the video for X with `make video` (done on 4 December 2026: 101.4 s, 39 MiB).
 
 [[Journal]] · [[00 Map of Content]]

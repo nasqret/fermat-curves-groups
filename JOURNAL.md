@@ -254,3 +254,10 @@ file's index.
     formula and logs nothing.
 - The old STIX and Greek Inter font files are still in the server folder, because the deploy's rsync never deletes.
   Nothing references them.
+
+**The video, re-rendered** once the user had freed disk space: `dist/fermat-curve-fight.mp4`.
+- 6082 frames, 101.37 s, 39.4 MiB (3.26 Mbit/s), rendered in 114 s.
+- H.264 High, 1920 × 1080, 60 fps, BT.709, TV range, no audio.
+- The cards, captions and labels show the LaTeX formulas.
+- Flash check: 12 impact flashes, each at most 5 frames long, never more than 2 in any one second (the guideline
+  allows 3).

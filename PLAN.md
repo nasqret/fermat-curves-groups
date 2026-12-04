@@ -36,8 +36,7 @@
    - Redeploy with `make deploy` (target in the untracked `.deploy.mk`), only with the user's go-ahead.
    - Redeployed on 2026-12-04 with the rebuilt lab and the TeX typesetting (the user's go-ahead).
    - The video for X: `make video` → `dist/fermat-curve-fight.mp4`. Still to check: the share preview once the link is posted.
-   - **Pending:** re-render the video with the TeX formulas. The render needs about 1 GiB of free disk, and the
-     disk was full on 2026-12-04, so `dist/` holds no video now.
+   - Re-rendered on 2026-12-04 with the TeX formulas: 101.4 s, 39 MiB. A render needs about 1 GiB of free disk.
    - Decided on 2026-12-04: the repository is public and the page links it; the credits say the page was made with the help of Claude; the address is confirmed.
 7. **Sharing.**
    - The repository is public. The artifact stays private: it is the owner's preview.
