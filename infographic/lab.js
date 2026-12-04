@@ -205,5 +205,11 @@ const FACTS = [
   ['var(--g2)', 'The quartic splits into elliptic curves', 'The Klein group (±x, ±y) acts on x⁴ + y⁴ = 1 and Kani–Rosen gives Jac ~ E₁ × E₁ × E₃ with E₁: w² = 1 − x⁴, E₃: w² = 2m − 2m³. Checked: #C(F<sub>p</sub>) = p + 1 − (2a₁ + a₃) for every prime up to 397.', 'test_quartic_jacobian_splits'],
   ['var(--g0)', '2026: the wall cracks, on paper', 'After the claimed refutations of ETH (October 2026), Akshima et al. encode index calculus on elliptic curves as a Boolean tensor network: ECDLP over b-bit prime fields in expected time 2<sup>O(b/(log b)<sup>1/4</sup>)</sup>. Kaarelson claims p<sup>2/m+o(1)</sup>; Liu, Zhang and Ren a deterministic version, conditional. Their own estimate puts the crossover with ρ near group orders 2<sup>2<sup>10<sup>15</sup></sup></sup>.', 'unrefereed preprints, not checked here (FACTS.md)', 'Source:', true]
 ];
-$('facts').innerHTML = FACTS.map(([c, h, p, s, by = 'Verified by', wide]) => `<article class="fact${wide ? ' wide' : ''}" style="--c:${c}"><h3>${h}</h3><p>${p}</p><p class="src">${by} ${s}</p></article>`).join('');
+const REPO = 'https://github.com/nasqret/fermat-curves-groups/blob/main/';
+const srcLink = s => {
+  const f = /verify_facts\.py/.test(s) ? 'scripts/verify_facts.py' : /verify_pari\.gp/.test(s) ? 'scripts/verify_pari.gp'
+    : /^test_/.test(s) ? 'tests/test_groups.py' : /FACTS\.md/.test(s) ? 'FACTS.md' : '';
+  return f ? `<a href="${REPO}${f}">${s}</a>` : s;
+};
+$('facts').innerHTML = FACTS.map(([c, h, p, s, by = 'Verified by', wide]) => `<article class="fact${wide ? ' wide' : ''}" style="--c:${c}"><h3>${h}</h3><p>${p}</p><p class="src">${by} ${srcLink(s)}</p></article>`).join('');
 }

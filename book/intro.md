@@ -15,13 +15,13 @@ kernelspec:
 **The Fermat family $x^k + y^k = 1$ as cryptographic groups.**
 
 <!-- INFOGRAPHIC_LINK -->
-Interactive companion: [the infographic](https://claude.ai/artifact/DFUdLH4LKAERCFzVFiEWtD)
-(a private artifact; <a href="../infographic/index.html">local copy</a>).
-Its final chapter, "2026 twist" (`#twist`; <a href="../infographic/index.html#twist">local copy</a>), stages the
+Interactive companion: [the infographic](https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/)
+(<a href="../infographic/index.html">local copy</a>).
+Its final chapter, ["2026 twist"](https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/#twist) (<a href="../infographic/index.html#twist">local copy</a>), stages the
 unrefereed 2026 claims of subexponential attacks on elliptic curves (see {ref}`the status of k = 3 <sec-k3-status>`).
 
 This book accompanies the research repository
-[nasqret/fermat-curves-groups](https://github.com/nasqret/fermat-curves-groups) (private).
+[nasqret/fermat-curves-groups](https://github.com/nasqret/fermat-curves-groups); its code is under the MIT license, its text and figures under CC BY 4.0.
 Every chapter is an executable notebook. The code imports the small package `fermatgroups`
 from `src/`, and every number on these pages is either quoted from `FACTS.md` /
 `facts/facts.json` (the project's single source of truth) or recomputed when the book is built;

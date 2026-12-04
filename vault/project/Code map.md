@@ -99,8 +99,7 @@ Claim 18 compares the four small primes but not their exponents; trial division 
 each occurs once and that $c$ has no prime factor below $10^6$.
 
 ## Other deliverables in the repo
-- `infographic/` — [[Infographic]]; also published as a private artifact,
-  https://claude.ai/artifact/DFUdLH4LKAERCFzVFiEWtD
+- `infographic/` — [[Infographic]]; public page https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/ (built by `make site`)
 - `book/` — a Jupyter Book (chapters `intro.md`, `k1-line.md`, `k2-circle.md`, `k3-cubic.md`, `k-ge-4.md`,
   `attacks-and-security.md`, `references.md`), present when this vault was written.
 

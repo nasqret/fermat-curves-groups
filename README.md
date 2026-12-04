@@ -11,6 +11,8 @@ This repository holds the verified mathematics, an animated infographic, and the
 >
 > *December 2026 update:* preprints claim subexponential discrete logarithms on elliptic curves over prime fields. On paper, genus 1 joins the subexponential club; in practice Pollard ρ still wins at every key size anyone uses. See [FACTS.md](FACTS.md#the-2026-twist-preprints-unrefereed-not-verified-in-this-repo).
 
+**See it:** the animated infographic [Fermat Curve Fight](https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/).
+
 | k | genus | group on the curve | best attack on the discrete log |
 |---|---|---|---|
 | 1 | 0 | G_a: (x₁, y₁) + (x₂, y₂) = (x₁ + x₂, y₁ + y₂ − 1) | one extended Euclid: polynomial |
@@ -22,7 +24,7 @@ This repository holds the verified mathematics, an animated infographic, and the
 
 | Part | Location | Build or open |
 |---|---|---|
-| Animated infographic | `infographic/`; published as a private artifact: https://claude.ai/artifact/DFUdLH4LKAERCFzVFiEWtD | open `infographic/index.html`; chapters `#open #k1 #k2 #k3 #k4 #k5 #finale #twist`; `?t=SECONDS` jumps |
+| Animated infographic | `infographic/`; public page: https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/ (built by `make site`) | open `infographic/index.html`; chapters `#open #k1 #k2 #k3 #k4 #k5 #finale #twist`; `?t=SECONDS` jumps |
 | Single source of truth | `FACTS.md`, `facts/facts.json` | `make facts` |
 | Python library and tests | `src/fermatgroups/`, `tests/` (116 tests) | `make test` |
 | Independent cross-check | `scripts/verify_pari.gp` (PARI/GP, 18 claims) | `make pari` |
@@ -74,3 +76,19 @@ web root of the homesite, next to `doku.php`, by SFTP or SSH. The DokuWiki media
 - **The authors' own crossover estimate.** Akshima et al. put the crossover with Pollard ρ near group orders 2^{2^{10^{15}}}, so no deployed curve is affected.
 
 These are unrefereed preprints and are not verified here. The infographic's last chapter stages them as a plot twist.
+
+## License
+
+- **Code: MIT** ([LICENSE](LICENSE)). This covers `src/`, `scripts/`, `tests/`, `book/bookkit.py`, the infographic's HTML and
+  JavaScript, and the `Makefile`.
+- **Text, figures and notes: CC BY 4.0** ([LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt)). This covers `FACTS.md`, `facts/`,
+  the book's chapters, `tex/`, `vault/`, `infographic/og.png`, `infographic/favicon.svg` and the other Markdown files.
+- **Fonts** in `infographic/fonts/`: SIL Open Font License 1.1, see the OFL files there.
+
+Copyright © 2026 Bartosz Naskręcki. To credit the text or figures, cite: Bartosz Naskręcki, *Fermat curves as
+cryptographic groups* (2026), https://github.com/nasqret/fermat-curves-groups, CC BY 4.0.
+
+## Credits
+
+Made with the help of Claude, an AI model by Anthropic. The animation style is inspired by Alan Becker's stick-figure
+animations. The character and every scene are original, and the project is not affiliated with or endorsed by Alan Becker.

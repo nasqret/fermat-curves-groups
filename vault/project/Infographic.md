@@ -13,7 +13,7 @@ $x^k + y^k = 1$ for $k = 1, \dots, 5$, and a final chapter brings in the 2026 cl
 cobalt = genus 0 (in the twist also the "subexponential" colour), vermilion = genus 1, graphite = genus $\ge 2$.
 
 **Published** as a private artifact (visible to its owner only): "Fermat Curve Fight",
-https://claude.ai/artifact/DFUdLH4LKAERCFzVFiEWtD (v4: the 2026 twist chapter, self-hosted fonts, a credits line, a share card).
+https://claude.ai/artifact/DFUdLH4LKAERCFzVFiEWtD (v5: the 2026 twist chapter, self-hosted fonts, credits, a share card, links to the repository).
 
 **Public page** (planned): https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/, built with `make site` (see `README.md`).
 

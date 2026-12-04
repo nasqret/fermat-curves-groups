@@ -113,8 +113,8 @@ does. Attack costs in numbers: [[Attack cost table]]. The ladder's hinge: [[Genu
 
 ## Outside the vault
 
-- `infographic/index.html` — animated infographic, see [[Infographic]]. Published as a private artifact,
-  "Fermat Curve Fight": https://claude.ai/artifact/DFUdLH4LKAERCFzVFiEWtD
+- `infographic/index.html` — animated infographic, see [[Infographic]]. Public page, "Fermat Curve Fight":
+  https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/
 - `src/fermatgroups/` — implementation, see [[Code map]].
 - `tests/test_groups.py` (116 tests), `scripts/verify_facts.py` → `facts/facts.json`, `facts/fermat255.txt`.
 - `JOURNAL.md`, `PLAN.md` — project-wide journal and plan (the vault's own: [[Journal]], [[Plan]]).

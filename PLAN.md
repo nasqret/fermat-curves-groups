@@ -12,12 +12,12 @@
 - [x] Infographic `infographic/`:
   - eight chapters, including the 2026 twist;
   - render-tested at 1280 px and 360 px;
-  - published as a private artifact (v4)
+  - published as a private artifact (v5)
 - [x] Jupyter Book `book/`: six chapters and references, executed on every build
 - [x] LaTeX note `tex/fermat-groups.tex`: 12 pages
 - [x] Obsidian vault `vault/`: Map of Content, notes, canvas, link-checked
 - [x] Memory, plan and journal files, `CLAUDE.md`, `Makefile`
-- [x] Local git repository; private GitHub repository `nasqret/fermat-curves-groups`
+- [x] Local git repository; GitHub repository `nasqret/fermat-curves-groups`, public since 2026-12-04 (MIT for code, CC BY 4.0 for text and figures)
 - [x] Public-page bundle: `make site` builds `dist/fermat/`, with self-hosted fonts, a share card and a credits line (the upload is the user's step)
 
 ## Open items and next steps
@@ -33,8 +33,7 @@
 6. **The public page at /fermat** (https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/).
    - The user uploads the contents of `dist/fermat/` into `fermat/` next to `doku.php` (SFTP or SSH).
    - After the upload: open the page, test the share preview, and point the book and the vault at the public URL.
-   - Decisions for the user: whether to make the code (the repository, or just the verification scripts) public so the page can link it; whether to add an AI-assistance line to the credits.
-7. **Sharing is the user's decision.**
-   - The artifact and the repository are private.
-   - No license has been chosen.
-   - GitHub Pages for the book would need a public repository or a paid plan.
+   - Decided on 2026-12-04: the repository is public and the page links it; the credits say the page was made with the help of Claude; the address is confirmed.
+7. **Sharing.**
+   - The repository is public. The artifact stays private: it is the owner's preview.
+   - Optional: publish the Jupyter Book with GitHub Pages, which the public repository now allows.

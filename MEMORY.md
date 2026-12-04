@@ -40,9 +40,9 @@ Durable facts for whoever works on this next, human or agent. Details live in FA
 - **Build.** `make site` → `dist/fermat/`; the user uploads it.
 - **Rules.**
   - No third-party requests: the fonts are self-hosted by `scripts/fetch_fonts.py`; rerun it after adding text in a new script.
-  - No links to the private repository.
+  - Linking the repository is fine: it is public.
   - Regenerate the share image with `scripts/make_og.py` when the stage changes.
-- **Credits.** The footer credits Alan Becker as inspiration, with a no-affiliation sentence. Keep his name out of the title, the description and the share card.
+- **Credits.** The footer credits Alan Becker as inspiration, with a no-affiliation sentence. Keep his name out of the title, the description and the share card. The footer also says the page was made with the help of Claude (the user's decision).
 
 ## Tooling and repository
 
@@ -52,5 +52,7 @@ Durable facts for whoever works on this next, human or agent. Details live in FA
   - Headless Chrome needs `--virtual-time-budget`.
   - zsh does not word-split `$VAR` in `for` loops, so list values literally.
   - On macOS headless Chrome will not make a window narrower than 500 px. For 360 px, screenshot a page holding a 360 px iframe, served over http (`python3 -m http.server --directory dist`; port 8765 may already be taken by an older server).
-- **GitHub.** The repository `nasqret/fermat-curves-groups` is private. Never change its visibility or add a license without the user's decision.
+- **GitHub.** The repository `nasqret/fermat-curves-groups` has been public since 4 December 2026, by the user's decision.
+  - Code is MIT and text and figures are CC BY 4.0, © Bartosz Naskręcki.
+  - Never change its visibility or licenses without the user's decision.
 - **This user's documentation standard.** Memory, journal and plan files; an Obsidian vault; a Jupyter Book; compilable artifacts; a local git repository; a private GitHub repository.

@@ -114,3 +114,28 @@ The user wants the page on their homesite under /fermat, and asked whether the p
   - Checked over a local HTTP server at 1280 px, and in real 360 px iframes, because headless Chrome on macOS will not make a window narrower than 500 px.
   - All checks pass, the book builds, and the PDF has 12 pages.
 - The artifact was republished as v4. The upload itself is the user's step.
+
+### The repository goes public
+
+The user's answers:
+- make the repository public;
+- add an AI-assistance line to the page;
+- the address https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/ is right.
+
+Asked separately, the user chose the license: MIT for code, CC BY 4.0 for text and figures.
+- **Audit before publishing.** I checked the whole git history and found:
+  - no secrets;
+  - no personal email (only the GitHub no-reply address and Anthropic's co-author address);
+  - no local paths;
+  - no notebooks with stored outputs;
+  - no paths inside the PDF.
+- **Licenses.**
+  - `LICENSE`: MIT, © 2026 Bartosz Naskręcki.
+  - `LICENSE-CC-BY-4.0.txt`: the official legal code.
+  - `pyproject.toml` declares MIT (PEP 639, setuptools ≥ 77).
+  - The fonts keep their OFL.
+- **Links.**
+  - The page links the repository again, and its script names and "Verified by" lines link to the files on GitHub.
+  - The README, the book, the note and the vault point to the public page instead of the private artifact.
+- **Credits.** The page and the README say the project was made with the help of Claude, an AI model by Anthropic.
+- **Published.** The artifact was republished as v5. The repository was made public, with a description and the page as its homepage.
