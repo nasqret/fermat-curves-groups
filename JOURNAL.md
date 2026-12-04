@@ -139,3 +139,26 @@ Asked separately, the user chose the license: MIT for code, CC BY 4.0 for text a
   - The README, the book, the note and the vault point to the public page instead of the private artifact.
 - **Credits.** The page and the README say the project was made with the help of Claude, an AI model by Anthropic.
 - **Published.** The artifact was republished as v5. The repository was made public, with a description and the page as its homepage.
+
+### Live at /fermat
+
+With the user's approval, the bundle was uploaded into `fermat/` in the web root by rsync over SSH. The 22 files
+match the build checksum for checksum.
+- **A short delay.** The web server is a different host that reads the home directories over NFS. The new folder
+  answered 404 for a few minutes, then 200.
+- **Checks.** Every asset is served with a sensible type; `.woff2` has none, which browsers accept. A live render
+  in headless Chrome matches the local one.
+- **Repeat uploads.** `make deploy` repeats the upload. Its target sits in the untracked `.deploy.mk`, so the login
+  host stays out of the public repository.
+
+### Video for X
+
+`scripts/export_video.py` (`make video`) renders the animation frame by frame through `window.__stage.seek(t)` in
+headless Chrome.
+- **Size.** The stage is pinned at 800 × 450 CSS px with device pixel ratio 2.4, which gives 1920 × 1080 with the
+  desktop proportions. The DPR cap of 2 in `stage.js` is lifted for the export only.
+- **Encoding.** Each frame goes as a PNG into ffmpeg: H.264 High, 60 fps, BT.709 tags, CRF 18, `+faststart`, no audio.
+- **Cards.**
+  - The cold open starts on empty graph paper, a poor first frame for a feed. So a title card, drawn over that same
+    blank frame, opens the video.
+  - An end card with the page's address closes it.

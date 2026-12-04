@@ -37,7 +37,11 @@ Durable facts for whoever works on this next, human or agent. Details live in FA
 ## Public page
 
 - **Where.** The user's homesite is a DokuWiki at https://bnaskrecki.faculty.wmi.amu.edu.pl. The page goes to https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/.
-- **Build.** `make site` → `dist/fermat/`; the user uploads it.
+- **Build and deploy.** `make site` → `dist/fermat/`. Live at https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/ since 4 December 2026.
+  - `make deploy` uploads it. Its target lives in the untracked `.deploy.mk`; ask the user for the target if the file is missing.
+  - Deploy only with the user's go-ahead.
+  - A new folder can take a few minutes to appear on the web server (NFS).
+- **Video.** `make video` → `dist/fermat-curve-fight.mp4` (for X: 1920 × 1080, 60 fps, H.264, a title card and an end card), rendered frame by frame by `scripts/export_video.py`.
 - **Rules.**
   - No third-party requests: the fonts are self-hosted by `scripts/fetch_fonts.py`; rerun it after adding text in a new script.
   - Linking the repository is fine: it is public.

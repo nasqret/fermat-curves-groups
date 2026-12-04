@@ -30,9 +30,9 @@
 3. **Undisclosed attacks** (the user's remark): there is nothing to verify. Keep the claim worded as a possibility.
 4. Optional: add a Sage cross-check once Sage is reinstalled (the launcher exists, the app is missing).
 5. Optional: decompose the Jacobian of the quintic (genus 6), as was done for k = 4.
-6. **The public page at /fermat** (https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/).
-   - The user uploads the contents of `dist/fermat/` into `fermat/` next to `doku.php` (SFTP or SSH).
-   - After the upload: open the page, test the share preview, and point the book and the vault at the public URL.
+6. **The public page at /fermat** (https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/): live since 2026-12-04.
+   - Redeploy with `make deploy` (target in the untracked `.deploy.mk`), only with the user's go-ahead.
+   - The video for X: `make video` → `dist/fermat-curve-fight.mp4`. Still to check: the share preview once the link is posted.
    - Decided on 2026-12-04: the repository is public and the page links it; the credits say the page was made with the help of Claude; the address is confirmed.
 7. **Sharing.**
    - The repository is public. The artifact stays private: it is the owner's preview.

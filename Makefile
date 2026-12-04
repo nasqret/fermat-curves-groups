@@ -2,7 +2,9 @@
 PY ?= python3
 export PATH := /Library/TeX/texbin:$(PATH)
 
-.PHONY: all check test facts pari check-js book pdf site clean
+-include .deploy.mk
+
+.PHONY: all check test facts pari check-js book pdf site deploy video clean
 
 all: check book pdf
 
@@ -33,6 +35,17 @@ site: check-js
 	rsync -a --exclude '.DS_Store' infographic/ dist/fermat/
 	cd dist && zip -qrX fermat.zip fermat
 	@echo "built dist/fermat/ ($$(find dist/fermat -type f | wc -l | tr -d ' ') files) and dist/fermat.zip"
+
+# Upload dist/fermat/ to the web server. DEPLOY (user@host:path/fermat/) comes from the untracked .deploy.mk.
+# No --delete, so a wrong DEPLOY can never wipe a web root; the target must end in /fermat/.
+deploy: site
+	@case "$(DEPLOY)" in */fermat/) ;; *) echo "set DEPLOY := user@host:path/fermat/ in .deploy.mk"; exit 1;; esac
+	rsync -rltp --exclude '.DS_Store' dist/fermat/ $(DEPLOY)
+	@echo "deployed; a new folder can take a few minutes to appear on the web server (NFS)"
+
+# MP4 for X: 1920 x 1080, 60 fps, H.264, title and end cards, rendered frame by frame -> dist/fermat-curve-fight.mp4
+video:
+	$(PY) scripts/export_video.py
 
 clean:
 	rm -rf dist

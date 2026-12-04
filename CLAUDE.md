@@ -18,7 +18,7 @@ Read these first:
   2. screenshot a few `?t=` values in headless Chrome, at desktop width and at 360 px (use a 360 px iframe: see MEMORY.md);
   3. republish the artifact (see MEMORY.md);
   4. add an entry to JOURNAL.md;
-  5. if the public page is live, run `make site` and tell the user to re-upload `dist/fermat/`.
+  5. the public page is live: redeploy with `make deploy`, but only with the user's go-ahead, since approval for one upload does not cover the next.
 - **The infographic is meant for a public page** (/fermat on the user's homesite). Keep it free of third-party requests.
 - **The repository is public** (the user's decision, 4 December 2026). Code is under MIT (`LICENSE`), text and figures under CC BY 4.0 (`LICENSE-CC-BY-4.0.txt`).
   - Do not change its visibility or licenses without the user's decision.
@@ -27,6 +27,6 @@ Read these first:
 
 ## Commands
 
-`make test | facts | pari | check-js | book | pdf | site | check | all | clean`
+`make test | facts | pari | check-js | book | pdf | site | deploy | video | check | all | clean`
 
 `check` runs `test`, `facts`, `pari` and `check-js`; `all` runs `check`, then builds the book and the PDF.
