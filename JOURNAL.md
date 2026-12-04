@@ -162,3 +162,6 @@ headless Chrome.
   - The cold open starts on empty graph paper, a poor first frame for a feed. So a title card, drawn over that same
     blank frame, opens the video.
   - An end card with the page's address closes it.
+- **Result.** `dist/fermat-curve-fight.mp4`: 6082 frames, 101.4 s, 38 MB (about 3.2 Mbit/s), rendered in four minutes.
+  - It meets X's limits: at most 140 s, 512 MB, 60 fps and 1920 × 1200.
+  - Impact flashes: 12, each at most 5 frames long, never more than 2 in any one second; the guideline allows 3.
