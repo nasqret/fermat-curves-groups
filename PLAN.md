@@ -1,0 +1,35 @@
+# PLAN
+
+**Goal.** Show the following, and present it as a dramatic infographic in the style of Alan Becker's stick-figure fights, with full documentation:
+- the Fermat curves x^k + y^k = 1 give natural groups for cryptography exactly when k ≤ 3;
+- how hard their discrete logarithms are;
+- why there is no group for k ≥ 4.
+
+## Deliverables (status 2026-12-04)
+
+- [x] Verified mathematics: `src/fermatgroups/`, 116 tests, `facts/facts.json`, `FACTS.md` (single source of truth)
+- [x] Independent cross-check in PARI/GP: `scripts/verify_pari.gp`, 18/18 (Sage was not available)
+- [x] Infographic `infographic/`:
+  - eight chapters, including the 2026 twist;
+  - render-tested at 1280 px and 360 px;
+  - published as a private artifact (v2)
+- [x] Jupyter Book `book/`: six chapters and references, executed on every build
+- [x] LaTeX note `tex/fermat-groups.tex`: 12 pages
+- [x] Obsidian vault `vault/`: Map of Content, notes, canvas, link-checked
+- [x] Memory, plan and journal files, `CLAUDE.md`, `Makefile`
+- [x] Local git repository; private GitHub repository `nasqret/fermat-curves-groups`
+
+## Open items and next steps
+
+1. **Read the 2026 papers in full.**
+   - ePrint 2026/3020 refused automated PDF access, so only its abstract was read.
+   - Only the README of Kaarelson's paper was read.
+   - Update FACTS.md, "The 2026 twist", when the papers are refereed, revised or disputed.
+2. **Watch the crossover estimates.** Akshima et al. §1.4 put it at about 2^{2^{10^{15}}}; Kaarelson v2 at log₂ log₂ p ≳ 6.3 · 10⁷. If either moves toward practical sizes, the thesis changes, not just its footnote.
+3. **Undisclosed attacks** (the user's remark): there is nothing to verify. Keep the claim worded as a possibility.
+4. Optional: add a Sage cross-check once Sage is reinstalled (the launcher exists, the app is missing).
+5. Optional: decompose the Jacobian of the quintic (genus 6), as was done for k = 4.
+6. **Sharing is the user's decision.**
+   - The artifact and the repository are private.
+   - No license has been chosen.
+   - GitHub Pages for the book would need a public repository or a paid plan.

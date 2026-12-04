@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fermatgroups"
+version = "0.1.0"
+description = "Fermat curves x^k + y^k = 1 as cryptographic groups: k=1 trivial, k=2 subexponential, k=3 elliptic, k>=4 no group"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

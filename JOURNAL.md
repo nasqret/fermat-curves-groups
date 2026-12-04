@@ -1,0 +1,84 @@
+# JOURNAL
+
+## 2026-12-04
+
+### The request
+
+Show that x^k + y^k = 1 gives natural groups for cryptography:
+- k = 1: the DLP is trivial, broken by the Euclidean algorithm;
+- k = 2: subexponential (index calculus);
+- k = 3: an elliptic curve;
+- k > 3: no group, and the user asked why.
+
+Then make a very dynamic infographic in the style of Alan Becker. The documentation bundle is:
+- memory, journal and plan files;
+- an Obsidian vault;
+- a Jupyter Book;
+- compilable artifacts;
+- a local git repository and a private GitHub repository.
+
+### The mathematics, verified in code
+
+- **Groups and genus.** The genus is (k − 1)(k − 2)/2. A group law on the curve exists ⇔ g ≤ 1 ⇔ k ≤ 3. For k ≥ 4 there are three arguments:
+  - Bézout: a line through two points leaves k − 2 candidates for the third;
+  - Hurwitz: Aut is finite (6k² ≤ 84(g − 1));
+  - the group variety would need a trivial tangent bundle.
+- **The Fermat cubic.**
+  - Chord law R = bP − aQ, with −(x, y) = (y, x) and O = (1 : −1 : 0).
+  - Isomorphic to y² = x³ − 432.
+  - Gauss's point count; 9 | #E for p ≡ 1 (mod 3); supersingular for p ≡ 2 (mod 3).
+  - Over the secp256k1 field it is secp256k1's quadratic twist.
+  - A named toy curve, Fermat-255, was found.
+- **The Fermat quartic.** Point counts confirm J ~ E₁ × E₁ × E₃ for every p < 1000.
+- **A fixed bug.** The first Hessian addition formula recursed forever. It was replaced by the chord-and-tangent construction; 116 tests pass.
+
+### The infographic
+
+- The hero is an original character: a black-ink stick figure with a vermilion scarf.
+- Every frame is a pure function of t. That makes it scrubbable and gives hash chapters and `?t=` jumps.
+- It was render-tested in headless Chrome at 1280 px and 360 px. Fixed along the way:
+  - stamp collisions;
+  - a finale legend that ran into the curve;
+  - a root-finder tolerance that showed P and Q as extra hits;
+  - impact points;
+  - the chip row hiding the active chapter.
+- A scripted sweep seeks every 0.1 s at both widths: 961 frames each, 0 errors.
+
+### The documentation
+
+- The vault, and the book with its LaTeX note, were written by two agents.
+- Their reviews produced precision fixes to FACTS.md:
+  - the NFS constant is credited to Schirokauer 1993;
+  - the ρ constants were corrected;
+  - L_{p²}[1/3] for p ≡ 3 (mod 4);
+  - the quintic wording;
+  - the twist order of Fermat-255;
+  - unit caveats.
+- Sage turned out to be unavailable (the launcher exists, the app is missing). An independent PARI/GP cross-check passes 18/18.
+
+### The 2026 twist
+
+The user pointed to ePrint 2026/3020. Sources read:
+- the ePrint 2026/3020 abstract (the PDF refused automated access);
+- the Akshima et al. preprint, v1.0, pp. 1–7;
+- the README of Kaarelson's repository.
+
+What these sources claim (as the preprints present them):
+- **The trigger.** Claimed refutations of ETH in October 2026: OpenAI; Claude (Anthropic) independently; Mazor–Pass.
+- **The first ECDLP claim.** Akshima et al. (v0.1 dated 28 Oct 2026) claim ECDLP over F_p in expected time 2^{O(b/(log b)^{1/4})}.
+- **Follow-ups.** Kaarelson claims p^{2/m+o(1)}. Liu–Zhang–Ren claim a deterministic 2^{O(b/√(log log b))}, conditional on OpenAI's construction.
+- **The authors' own crossover estimate.** About 2^{2^{10^{15}}}, so it has no effect on deployed curves.
+
+My first pass had "corrected" the user's draft to "only exponential attacks". That reflected the literature up to mid-2026 and is superseded. What changed:
+- FACTS.md now has a dated status section.
+- The infographic has a final chapter, "2026 twist":
+  - a meteor marked 2^{o(b)} hits the cubic;
+  - the curve turns blue;
+  - stamps say SUBEXPONENTIAL?! and ON PAPER;
+  - the hero shrugs at the crossover;
+  - a shadow figure stands for the attacks nobody has published.
+
+### Published
+
+- The infographic artifact, v1 to v3: https://claude.ai/artifact/DFUdLH4LKAERCFzVFiEWtD (private).
+- The git history begins with this state; the GitHub repository is private.
