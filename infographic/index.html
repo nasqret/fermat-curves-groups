@@ -17,12 +17,13 @@
 <meta property="og:image:alt" content="A stick figure fighting the Fermat cubic x³ + y³ = 1 on graph paper">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
 <style>
 /* VOICE   occasion: an action cartoon that is also an exact maths explainer
    IDEA    a stick-figure fight drawn on graph paper, a margin flipbook come alive
    PICTURE the animated stage: one fighter against x^k + y^k = 1 for k = 1..5
    COLOUR  white graph paper and ink; cobalt = genus 0, vermilion = genus 1, graphite = genus >= 2
-   TYPE    Bangers for impact words, STIX Two Text for maths, Inter for text
+   TYPE    Bangers for impact words, Inter for text; every formula typeset by TeX: KaTeX on the page, LaTeX outlines on the canvas
    LAYOUT  stage 16:9 with the live fact card beside it on wide screens, under it on phones; then ladder, lab, race, fine print */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1116);--paper:light-dark(#ffffff,#12151c);--grid:light-dark(#e3e9ff,#1b2231);--grid2:light-dark(#c3d0ff,#27314a);--ink:light-dark(#121212,#f1f1ec);--mute:light-dark(#555a66,#a7acb8);--g0:light-dark(#1240e0,#7b97ff);--g1:light-dark(#ee3510,#ff6d4d);--g2:light-dark(#686c77,#a0a6b1);--line:light-dark(#d9dce4,#2b303c);--panel:light-dark(#f3f5ff,#161b27)}
 :root[data-theme=light]{color-scheme:light}
@@ -33,11 +34,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .band{padding:clamp(22px,3.4vw,52px) max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1{font:800 clamp(30px,4.4vw,50px)/1.05 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
-h1 .eq{font:italic 600 1.08em/1 "STIX Two Text",Georgia,serif;letter-spacing:0;white-space:nowrap}
+h1 .eq{letter-spacing:0;white-space:nowrap}
+h1 .katex{font-size:1.1em}
 h2{font:800 clamp(24px,3vw,34px)/1.1 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
 p{margin:0 0 12px;max-width:68ch}
 .lede{font-size:17px;color:var(--mute);max-width:74ch}
-.m{font-family:"STIX Two Text",Georgia,serif;font-style:italic;white-space:nowrap}
+.katex{font-size:1.15em}
+.nw{white-space:nowrap}
+.katex-display{margin:.2em 0}
 .top{padding-bottom:14px}
 .stagewrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-top:0}
 @media(min-width:1000px){.stagewrap{grid-template-columns:minmax(0,2.25fr) minmax(270px,1fr)}}
@@ -61,7 +65,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .chip{flex:none;font:600 14px/1 Inter,sans-serif;min-height:40px;padding:0 12px;border-radius:20px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
 .chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .card{border:2px solid var(--ink);border-radius:6px;padding:16px 18px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
-.card .k{font:italic 600 34px/1 "STIX Two Text",Georgia,serif}
+.card .k{font:700 28px/1.2 Inter,system-ui,sans-serif;min-height:1.3em}
 .card .tag{display:inline-block;font:600 13px/1 Inter,sans-serif;padding:6px 10px;border-radius:14px;color:#fff;background:var(--c,var(--g2))}
 .card dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;margin:0;font-size:15px}
 .card dt{color:var(--mute)}
@@ -71,29 +75,53 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
 @media(max-width:900px){.ladder{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.ladder>article{flex:0 0 min(78vw,280px);scroll-snap-align:start}}
 .rung{border:2px solid var(--c);border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
-.rung svg{width:100%;height:auto;aspect-ratio:1;display:block;background:var(--paper);border-radius:4px}
-.rung h3{margin:0;font:italic 600 22px/1.1 "STIX Two Text",Georgia,serif}
+.rung>svg{width:100%;height:auto;aspect-ratio:1;display:block;background:var(--paper);border-radius:4px}
+.rung h3{margin:0;font:600 19px/1.3 Inter,system-ui,sans-serif}
 .rung .g{font:600 13px/1 Inter,sans-serif;color:#fff;background:var(--c);border-radius:12px;padding:5px 9px;align-self:flex-start}
 .rung p{font-size:14px;margin:0}
 .rung .v{font:400 24px/1 Bangers,Impact,sans-serif;color:var(--c);margin-top:auto}
-.lab{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:14px}
-@media(min-width:900px){.lab{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-.labfig{position:relative;aspect-ratio:1;border:2px solid var(--ink);border-radius:6px;background:var(--paper)}
-.labfig svg{position:absolute;inset:0;width:100%;height:100%}
+.lab{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:14px;align-items:start}
+@media(min-width:900px){.lab{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.labfig{position:relative;aspect-ratio:1;border:2px solid var(--ink);border-radius:6px;background:var(--paper);user-select:none;-webkit-user-select:none;overflow:hidden}
+.labfig>svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.labfig>svg *{pointer-events:none}
+.labov,.raceov{position:absolute;inset:0;pointer-events:none}
+.labov>span,.raceov>span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1}
+.labov .tk,.raceov .tk{font:12px/1 KaTeX_Main,serif;color:var(--mute)}
+.labov .tk .katex{font-size:1.05em}
+.labov .inf{transform:translate(0,-50%);font:italic 13px/1 KaTeX_Main,serif}
+.labov .a-ne{transform:translate(0,-100%)}.labov .a-nw{transform:translate(-100%,-100%)}.labov .a-se{transform:none}.labov .a-sw{transform:translate(-100%,0)}.labov .a-s{transform:translate(-50%,0)}
+.labov .pl{font-size:15px;color:var(--ink);padding:2px 3px;border-radius:4px;background:color-mix(in srgb,var(--paper) 80%,transparent)}
+.labov .pl.sm{font-size:12px;color:var(--mute)}
+.labov .tip{font-size:13px;border:1px solid var(--line);background:var(--paper)}
+.lbl{min-width:86px;font-weight:600}
+#labp{flex:1 1 150px}
+#labp::-webkit-slider-runnable-track{background:var(--line)}
+#labp::-moz-range-track{background:var(--line)}
+#labpv{font-size:16px;white-space:nowrap}
+#labpv .pm{color:var(--mute);margin-left:4px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .seg{display:flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
-.seg button{font:italic 600 18px/1 "STIX Two Text",Georgia,serif;min-width:46px;min-height:44px;border:0;border-right:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button{font:600 16px/1 Inter,system-ui,sans-serif;min-width:46px;min-height:44px;border:0;border-right:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 select{font:500 16px/1 Inter,sans-serif;min-height:44px;padding:0 10px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}
 .readout{border-left:4px solid var(--c,var(--g2));padding:4px 0 4px 14px;font-size:15px}
 .readout b{font-weight:600}
-.readout .big{font:400 26px/1.1 Bangers,Impact,sans-serif;color:var(--c,var(--ink))}
+.readout .big{font-size:21px;line-height:1.4}
+.readout .sub{color:var(--mute);font-size:14px;margin:0 0 8px}
+.readout ol{margin:0;padding-left:20px}
+.readout li{margin-bottom:6px}
+.readout .hint{font-size:13px;color:var(--mute);margin:8px 0 0}
 .fig{position:relative;min-height:340px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .race{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:14px}
 @media(min-width:900px){.race{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
-svg text{font-family:Inter,sans-serif}
+.raceov .tk.r{transform:translate(-100%,-50%)}
+.raceov .ax{font-size:13px;color:var(--mute)}
+.raceov .ser{font-weight:600;font-size:14px}
+.raceov .note{font-size:13px;color:var(--ink)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
 @media(max-width:1000px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
@@ -114,8 +142,8 @@ a{color:var(--g0)}
 </head>
 <body>
 <header class="band top"><div class="wrap">
-<h1>Only one exponent survives: <span class="eq">x<sup>k</sup> + y<sup>k</sup> = 1</span></h1>
-<p class="lede">A line, a circle, a cubic, then curves with holes. The first two are groups that live inside a finite field and fall to Euclid or index calculus. The cubic is an elliptic curve: the curve itself is the group, and for four decades only square-root attacks were known against well-chosen curves, until the 2026 twist. From <span class="m">k</span> = 4 on, a group law on the curve is impossible.</p>
+<h1>Only one exponent survives: <span class="eq">$x^k + y^k = 1$</span></h1>
+<p class="lede">A line, a circle, a cubic, then curves with holes. The first two are groups that live inside a finite field and fall to Euclid or index calculus. The cubic is an elliptic curve: the curve itself is the group, and for four decades only square-root attacks were known against well-chosen curves, until the 2026 twist. From $k = 4$ on, a group law on the curve is impossible.</p>
 </div></header>
 
 <section class="band stagewrap wrap" aria-label="Animation">
@@ -133,20 +161,20 @@ a{color:var(--g0)}
 
 <section class="band alt" id="ladder-sec"><div class="wrap">
 <h2>The genus ladder decides everything</h2>
-<p>The plane curve of degree <span class="m">k</span> has genus <span class="m">g = (k−1)(k−2)/2</span>. A curve can carry an algebraic group law only if <span class="m">g ≤ 1</span>, which happens exactly for <span class="m">k ≤ 3</span>.</p>
+<p>The plane curve of degree $k$ has genus $g = (k-1)(k-2)/2$. A curve can carry an algebraic group law only if $g \le 1$, which happens exactly for $k \le 3$.</p>
 <div class="ladder" id="ladder"></div>
 </div></section>
 
 <section class="band" id="lab-sec"><div class="wrap">
 <h2>Finite-field lab: draw a line, count the hits</h2>
-<p>Pick two points of <span class="m">x<sup>k</sup> + y<sup>k</sup> = 1</span> over <span class="m">F<sub>p</sub></span>. For <span class="m">k</span> = 3 the line through them meets the curve exactly once more, and reflecting that point in <span class="m">y = x</span> gives the sum. For <span class="m">k</span> ≥ 4 there can be several candidates, and nothing picks one.</p>
+<p>Over $\mathbb{F}_p$ the curve $x^k + y^k = 1$ is a cloud of points with coordinates $0, 1, \dots, p - 1$, and a line is the set of solutions of $y = mx + c$ in $\mathbb{F}_p$. Drawn in the square, a line wraps around the edges, so it looks like parallel stripes; it passes through exactly $p$ points. Tap two points $P$ and $Q$, then drag them. For $k = 3$ the line meets the cubic exactly once more, at $R$, and the mirror image of $R$ in $y = x$ is $P + Q$. For $k \ge 4$ it can meet the curve in several more points, and nothing picks one.</p>
 <div class="lab">
-<div class="labfig" id="labfig"><svg id="labsvg" role="img" aria-label="Points of the curve over F_p"></svg></div>
-<div>
-<div class="row"><span>Exponent</span><div class="seg" id="labk"></div></div>
-<div class="row"><label for="labp">Prime <span class="m">p</span></label><select id="labp"></select>
-<button class="btn" id="labrand">Random pair</button><button class="btn" id="labwalk">Walk multiples</button><button class="btn" id="labclear">Clear</button></div>
-<div class="readout" id="labout"></div>
+<div class="labfig" id="labfig"><svg id="labsvg" role="img" aria-label="The points of the curve over the field with p elements, and the line through two of them"><g id="labstatic"></g><g id="labdyn"></g></svg><div class="labov" id="labovs"></div><div class="labov" id="labovd"></div></div>
+<div class="labside">
+<div class="row"><span class="lbl">Exponent $k$</span><div class="seg" id="labk" role="group" aria-label="Exponent k"></div></div>
+<div class="row"><label class="lbl" for="labp">Prime</label><input type="range" id="labp" min="0" max="23" step="1" aria-label="Prime p"><output id="labpv" for="labp"></output></div>
+<div class="row"><button class="btn" id="labrand">Random pair</button><button class="btn" id="labwalk" aria-pressed="false">Walk multiples of $P$</button><button class="btn" id="labclear">Clear</button></div>
+<div class="readout" id="labout" aria-live="polite"></div>
 </div>
 </div>
 </div></section>
@@ -154,11 +182,11 @@ a{color:var(--g0)}
 <section class="band alt" id="race-sec"><div class="wrap">
 <h2>How fast each group falls</h2>
 <div class="race">
-<div class="fig"><svg id="racesvg" role="img" aria-label="Log2 of attack cost against size of p"></svg></div>
+<div class="fig"><svg id="racesvg" role="img" aria-label="Log2 of attack cost against size of p"></svg><div class="raceov" id="raceov"></div></div>
 <div>
-<p>Cost of the best known attack, in bits of work, against the size of <span class="m">p</span>. Euclid grows like <span class="m">log² p</span>. Index calculus and the number field sieve grow like <span class="m">L<sub>p</sub>[1/3]</span>. Pollard ρ needs about <span class="m">√n</span> steps. The 2026 preprints claim <span class="m">2<sup>o(b)</sup></span> algorithms for elliptic curves, but their bounds carry unknown constants and their own crossover estimate with ρ lies far beyond this chart, so they are not drawn.</p>
+<p>Cost of the best known attack, in bits of work, against the size of $p$. Euclid grows like $\log^2 p$. Index calculus and the number field sieve grow like $L_p[1/3]$. Pollard $\rho$ needs about $\sqrt{n}$ steps. The 2026 preprints claim $2^{o(b)}$ algorithms for elliptic curves, but their bounds carry unknown constants and their own crossover estimate with $\rho$ lies far beyond this chart, so they are not drawn.</p>
 <p>The NIST equivalence makes the gap concrete: 128-bit security needs a 3072-bit finite field, but only a 256-bit elliptic curve. Nothing makes the line safe.</p>
-<p class="note" style="font-size:14px;color:var(--mute)">Curves use the heuristic formulas without their o(1) terms, so they are indicative. The two dots are NIST SP 800-57 equivalences.</p>
+<p class="note" style="font-size:14px;color:var(--mute)">Curves use the heuristic formulas without their $o(1)$ terms, so they are indicative. The two dots are NIST SP 800-57 equivalences.</p>
 </div>
 </div>
 </div></section>
@@ -170,12 +198,16 @@ a{color:var(--g0)}
 </div></section>
 
 <footer class="band alt"><div class="wrap">
-<p><b>Sources.</b> Silverman, <i>The Arithmetic of Elliptic Curves</i>; Ireland–Rosen ch. 8 (Gauss’s count); Weil 1949 (Fermat curves over finite fields); Kani–Rosen 1989 (Jacobian splitting); Menezes–Okamoto–Vanstone 1993 (MOV); Pollard 1978 and Teske 1998 (ρ); Gordon 1993 and Schirokauer 1993 (NFS for discrete logs); Diem–Thomé 2008 (genus-3 index calculus); Akshima et al. 2026, Kaarelson 2026 and Liu–Zhang–Ren 2026, ePrint 2026/3020 (the 2026 preprints, unrefereed); SEC 2 (secp256k1); NIST SP 800-57 Part 1 Rev. 5.</p>
+<p><b>Sources.</b> Silverman, <i>The Arithmetic of Elliptic Curves</i>; Ireland–Rosen ch. 8 (Gauss’s count); Weil 1949 (Fermat curves over finite fields); Kani–Rosen 1989 (Jacobian splitting); Menezes–Okamoto–Vanstone 1993 (MOV); Pollard 1978 and Teske 1998 ($\rho$); Gordon 1993 and Schirokauer 1993 (NFS for discrete logs); Diem–Thomé 2008 (genus-3 index calculus); Akshima et al. 2026, Kaarelson 2026 and Liu–Zhang–Ren 2026, ePrint 2026/3020 (the 2026 preprints, unrefereed); SEC 2 (secp256k1); NIST SP 800-57 Part 1 Rev. 5.</p>
 <p><b>Code and notes.</b> The Python code and tests, the PARI/GP cross-check, a Jupyter Book, a LaTeX note and an Obsidian vault are at <a href="https://github.com/nasqret/fermat-curves-groups">github.com/nasqret/fermat-curves-groups</a>. ©&nbsp;2026 Bartosz Naskręcki: code under the MIT license, text and figures under CC BY 4.0.</p>
 <p><b>Status as of 4 December 2026.</b> The 2026 results are unrefereed preprints; this page reports what their authors claim.</p>
-<p><b>Credits.</b> Made with the help of Claude, an AI model by Anthropic. The animation style is inspired by Alan Becker’s stick-figure animations (<a href="https://www.youtube.com/@alanbecker">youtube.com/@alanbecker</a>). The character, the choreography and every scene here are original; this page is not affiliated with or endorsed by Alan Becker. Fonts: Bangers, Inter and STIX Two Text (SIL Open Font License).</p>
+<p><b>Credits.</b> Made with the help of Claude, an AI model by Anthropic. The animation style is inspired by Alan Becker’s stick-figure animations (<a href="https://www.youtube.com/@alanbecker">youtube.com/@alanbecker</a>). The character, the choreography and every scene here are original; this page is not affiliated with or endorsed by Alan Becker. Every formula is typeset by TeX: on the page by KaTeX (MIT License; its fonts also carry the SIL Open Font License), in the animation by LaTeX (Computer Modern and AMS fonts, SIL Open Font License). Text fonts: Bangers and Inter (SIL Open Font License).</p>
 </div></footer>
 
+<script src="katex/katex.min.js"></script>
+<script src="tex.js"></script>
+<script src="texpaths.js"></script>
+<script src="cards.js"></script>
 <script src="engine.js"></script>
 <script src="scenes.js"></script>
 <script src="stage.js"></script>

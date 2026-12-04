@@ -4,7 +4,7 @@ export PATH := /Library/TeX/texbin:$(PATH)
 
 -include .deploy.mk
 
-.PHONY: all check test facts pari check-js book pdf site deploy video clean
+.PHONY: all check test facts pari check-js tex katex book pdf site deploy video clean
 
 all: check book pdf
 
@@ -21,6 +21,15 @@ pari:
 
 check-js:
 	@for f in infographic/*.js; do node --check $$f || exit 1; done; echo "infographic JS: syntax ok"
+	@$(PY) scripts/typeset_tex.py --check
+
+# Every formula is typeset by TeX. The animation's: LaTeX at build time, into infographic/texpaths.js (needs latex
+# and dvisvgm; rerun after changing a $...$ formula in the canvas sources). The page's: KaTeX, self-hosted.
+tex:
+	$(PY) scripts/typeset_tex.py
+
+katex:
+	$(PY) -I scripts/fetch_katex.py
 
 book:
 	jupyter-book build book/
@@ -30,7 +39,7 @@ pdf:
 
 # Upload bundle for the public page: the contents of dist/fermat/ go to <web root>/fermat/.
 site: check-js
-	rm -rf dist
+	rm -rf dist/fermat dist/fermat.zip    # keep dist/fermat-curve-fight.mp4 (make video)
 	mkdir -p dist/fermat
 	rsync -a --exclude '.DS_Store' infographic/ dist/fermat/
 	cd dist && zip -qrX fermat.zip fermat

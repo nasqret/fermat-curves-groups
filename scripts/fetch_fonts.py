@@ -1,4 +1,5 @@
-"""Self-host the infographic's web fonts (Bangers, Inter, STIX Two Text; all SIL Open Font License).
+"""Self-host the infographic's text fonts (Bangers, Inter; both SIL Open Font License).
+Formulas use KaTeX's fonts (scripts/fetch_katex.py) and, on the canvas, LaTeX outlines (scripts/typeset_tex.py).
 
 Downloads the woff2 files Google Fonts serves for every subset whose unicode-range covers a character
 that occurs in the page (infographic/*.html, *.js), writes infographic/fonts/fonts.css with local URLs,
@@ -14,10 +15,9 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "infographic" / "fonts"
 API = ("https://fonts.googleapis.com/css2?family=Bangers"
-       "&family=Inter:wght@400..800"
-       "&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap")
+       "&family=Inter:wght@400..800&display=swap")
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0 Safari/537.36"
-LICENCES = {"bangers": "Bangers", "inter": "Inter", "stixtwotext": "STIX Two Text"}
+LICENCES = {"bangers": "Bangers", "inter": "Inter"}
 
 
 def get(url: str) -> bytes:
@@ -66,10 +66,13 @@ def main() -> int:
                      f"  font-weight: {weight};\n  font-display: swap;\n  src: url({name}) format('woff2');\n"
                      f"  unicode-range: {urange};\n}}")
     header = ("/* Self-hosted fonts, fetched by scripts/fetch_fonts.py from Google Fonts.\n"
-              "   Bangers, Inter and STIX Two Text are licensed under the SIL Open Font License 1.1;\n"
+              "   Bangers and Inter are licensed under the SIL Open Font License 1.1;\n"
               "   see the OFL-*.txt files in this folder. */\n")
     for stale in OUT.glob("*.woff2"):
         if stale.name not in seen:
+            stale.unlink()
+    for stale in OUT.glob("OFL-*.txt"):
+        if stale.stem.removeprefix("OFL-") not in {f.replace(" ", "") for f in LICENCES.values()}:
             stale.unlink()
     (OUT / "fonts.css").write_text(header + "\n".join(rules) + "\n")
     for slug, fam in LICENCES.items():

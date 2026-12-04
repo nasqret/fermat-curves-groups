@@ -29,5 +29,8 @@ papers in full, watch the crossover estimates, undisclosed attacks) are the firs
 - [x] `infographic/index.html`: the page says 116 tests (fixed 4 December 2026).
 - [x] `FACTS.md` § Attack cost table: the Euclid unit is "bit operations", as in § k = 1 (fixed 4 December 2026).
 - [ ] After any change to `FACTS.md`, re-sync the vault: every note's `source` names a `FACTS.md` heading.
+- [ ] The rebuilt lab and the TeX typesetting (4 December 2026) are not on the public page yet. Redeploy with
+  `make deploy`, on the user's go-ahead.
+- [ ] Re-render the video for X with `make video`. It needs about 1 GiB of free disk.
 
 [[Journal]] · [[00 Map of Content]]

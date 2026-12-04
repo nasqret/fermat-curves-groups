@@ -53,23 +53,77 @@ function seg(x1, y1, x2, y2, w, col) { const c = V.ctx; c.beginPath(); c.moveTo(
 function dot(x, y, r, fill, stroke, w) { const c = V.ctx; c.beginPath(); c.arc(X(x), Y(y), r, 0, TAU); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.lineWidth = w || 2; c.strokeStyle = stroke; c.stroke(); } }
 function font(size, kind) {
   if (kind === 'bang') return `${size}px Bangers, Impact, sans-serif`;
-  if (kind === 'math') return `italic 600 ${size}px "STIX Two Text", Georgia, serif`;
+  if (kind === 'math') return `italic ${size}px KaTeX_Math, "Latin Modern Math", serif`; // only if a formula is missing
   return `600 ${size}px Inter, system-ui, sans-serif`;
 }
+
+/* ---------- mathematics: LaTeX typeset every formula at build time (texpaths.js, `make tex`); drawn as outlines.
+   Strings mix text and $...$ formulas; a formula's em is TEXS times the text size, as KaTeX sets it on the page. */
+const TEXS = 1.21, glyphs = [], missing = new Set();
+const glyph = i => glyphs[i] || (glyphs[i] = new Path2D(window.TEXP.g[i]));
+function texBox(s) {
+  const f = window.TEXP && window.TEXP.f[s];
+  if (!f && !missing.has(s)) { missing.add(s); console.warn(`texpaths.js has no formula ${s}: run make tex`); }
+  return f;
+}
+// one formula, em = size px, baseline-left at (x, y); o: col, halo (px), haloCol, skip (tag to leave out)
+function tex(c, s, x, y, size, o = {}) {
+  const f = texBox(s);
+  if (!f) { c.save(); c.font = font(size, 'math'); c.fillStyle = o.col || V.C.ink; c.fillText(s, x, y); c.restore(); return; }
+  const k = size / 1000;
+  c.save(); c.translate(x, y); c.scale(k, k);
+  const each = (g, r) => {
+    for (const [gi, gx, gy, tag] of f[3]) if (tag !== o.skip) { c.translate(gx, gy); g(glyph(gi)); c.translate(-gx, -gy); }
+    for (const q of f[4]) r(q);
+  };
+  if (o.halo) {
+    c.lineJoin = 'round'; c.lineWidth = 2 * o.halo / k; c.strokeStyle = o.haloCol || V.C.paper;
+    each(p => c.stroke(p), q => c.strokeRect(...q));
+  }
+  c.fillStyle = o.col || V.C.ink;
+  each(p => c.fill(p), q => c.fillRect(...q));
+  c.restore();
+}
+// split "text $math$ text" into measured runs
+function runs(c, str, size, kind) {
+  const out = []; let w = 0;
+  c.save(); c.font = font(size, kind);
+  str.split('$').forEach((p, i) => {
+    if (!p) return;
+    if (i % 2) { const f = texBox(p), ms = size * TEXS, pw = f ? f[0] * ms / 1000 : c.measureText(p).width; out.push({ m: p, w: pw, ms, f }); w += pw; }
+    else { const m = c.measureText(p); out.push({ t: p, w: m.width, mid: m.fontBoundingBoxAscent !== undefined ? (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 : size * .36 }); w += m.width; }
+  });
+  c.restore();
+  return { out, w };
+}
+const textWidth = (c, str, size, kind = 'ui') => runs(c, str, size, kind).w;
+// draw mixed text at (x, y) in px; o: align (left | center | right), base ('middle' | 'alphabetic'), kind, col, halo
+function rich(c, str, x, y, size, o = {}) {
+  const kind = o.kind || 'ui', { out, w } = runs(c, str, size, kind), col = o.col || V.C.ink;
+  let bx = o.align === 'left' ? x : o.align === 'right' ? x - w : x - w / 2, by = y;
+  if ((o.base || 'middle') === 'middle') {
+    const t = out.find(r => r.t && r.t.trim()), m = out.find(r => r.m && r.f);
+    by += t ? t.mid : m ? (m.f[1] - m.f[2]) / 2 * m.ms / 1000 : size * .36;
+  }
+  c.save(); c.font = font(size, kind); c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round';
+  const halo = o.halo === false ? 0 : o.halo ?? Math.max(1.5, size * .11);
+  for (const r of out) {
+    if (r.m) tex(c, r.m, bx, by, r.ms, { col, halo, haloCol: o.haloCol });
+    else {
+      if (halo) { c.lineWidth = 2 * halo; c.strokeStyle = o.haloCol || V.C.paper; c.strokeText(r.t, bx, by); }
+      c.fillStyle = col; c.fillText(r.t, bx, by);
+    }
+    bx += r.w;
+  }
+  c.restore();
+  return w;
+}
+// a label at world point (x, y), or at screen px with sx: false; dx, dy shift it in px
 function label(str, x, y, o = {}) {
   const c = V.ctx, size = o.size || clamp(V.s * .075, 12, 20);
-  c.save(); c.font = font(size, o.kind || 'math'); c.textAlign = o.align || 'center'; c.textBaseline = 'middle';
-  c.globalAlpha = o.a ?? 1;
+  c.save(); c.globalAlpha = o.a ?? 1;
   const sx = (o.sx ?? true) ? X(x) : x, sy = (o.sx ?? true) ? Y(y) : y;
-  if (o.box) {
-    const w = c.measureText(str).width + size * .7, h = size * 1.5;
-    const bx = o.align === 'left' ? sx - size * .35 : o.align === 'right' ? sx - w + size * .35 : sx - w / 2;
-    c.fillStyle = alpha(V.C.paper, .9); c.strokeStyle = o.border || V.C.ink; c.lineWidth = 2;
-    c.beginPath(); c.roundRect(bx, sy - h / 2, w, h, 6); c.fill(); c.stroke();
-  }
-  c.lineJoin = 'round';
-  if (o.halo !== false) { c.lineWidth = Math.max(3, size * .22); c.strokeStyle = V.C.paper; c.strokeText(str, sx + (o.dx || 0), sy + (o.dy || 0)); }
-  c.fillStyle = o.col || V.C.ink; c.fillText(str, sx + (o.dx || 0), sy + (o.dy || 0));
+  rich(c, str, sx + (o.dx || 0), sy + (o.dy || 0), size, { kind: o.kind, align: o.align || 'center', col: o.col, halo: o.halo === false ? false : Math.max(1.5, size * .11) });
   c.restore();
 }
 function arrow(x1, y1, x2, y2, col, w) {
@@ -287,5 +341,6 @@ function surface(cx, cy, w, h, g, col, holesShown, a = 1) {
 }
 
 return { TAU, D, clamp, lerp, prog, ease, rng, gk, rad, rroot, topY, V, setView, X, Y, px, readColours, alpha, kColour,
-  seg, dot, label, arrow, paper, curve, L, POSE, hipH, runPose, rig, drawFigure, burst, ring, debris, speedLines, streaks, stamp, invert, surface, font };
+  seg, dot, label, arrow, paper, curve, L, POSE, hipH, runPose, rig, drawFigure, burst, ring, debris, speedLines, streaks, stamp, invert, surface, font,
+  TEXS, glyph, texBox, tex, rich, textWidth, missing };
 })();

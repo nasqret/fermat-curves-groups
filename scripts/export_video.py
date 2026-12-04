@@ -12,6 +12,7 @@ the page's address follows the last frame.
 """
 import argparse
 import functools
+import shutil
 import http.server
 import json
 import pathlib
@@ -29,6 +30,7 @@ CSS_W, CSS_H, DPR = 800, 450, 2.4          # 1920 x 1080 device pixels
 W, H = round(CSS_W * DPR), round(CSS_H * DPR)
 PAGE_URL = "bnaskrecki.faculty.wmi.amu.edu.pl/fermat"
 DPR_CAP = "Math.min(devicePixelRatio || 1, 2)"
+MIN_FREE = 1 << 30                          # bytes of free disk the export insists on
 
 PIN = (f"<style>html,body{{margin:0;overflow:hidden}}"
        f".stage{{position:fixed!important;left:0!important;top:0!important;width:{CSS_W}px!important;height:{CSS_H}px!important;"
@@ -41,9 +43,9 @@ EXPORT_JS = r"""<script>
     const fps = +P.get('fps'), from = +P.get('from'), to = P.has('to') ? +P.get('to') : SC.END;
     const endcard = P.get('endcard') === '1', titlecard = P.get('titlecard') === '1', W = +P.get('w'), H = +P.get('h'), url = P.get('url');
     await document.fonts.ready;
-    const sample = 'Aa0ρω√≤⇔ᵒᵇ⁽⁾²³';
-    await Promise.all(['40px Bangers', '500 20px Inter', '600 20px Inter', '700 20px Inter', '800 20px Inter',
-      'italic 600 20px "STIX Two Text"', '600 20px "STIX Two Text"', '20px "STIX Two Text"'].map(f => document.fonts.load(f, sample)));
+    const sample = 'Aa0é·?!';
+    await Promise.all(['40px Bangers', '500 20px Inter', '600 20px Inter', '700 20px Inter', '800 20px Inter'].map(f => document.fonts.load(f, sample)));
+    if (FX.missing.size) throw new Error('formulas missing from texpaths.js: ' + [...FX.missing].join(' | '));
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     const cv = document.getElementById('cv'), C = FX.V.C;
     await post('/info', JSON.stringify({ w: cv.width, h: cv.height, end: SC.END, dpr: devicePixelRatio,
@@ -59,14 +61,10 @@ EXPORT_JS = r"""<script>
     const blank = copy();                       // the stage's own empty graph paper at t = 0
     const centred = (c, s, font, y, col) => { c.font = font; c.fillStyle = col; c.fillText(s, (W - c.measureText(s).width) / 2, y); };
     const words = (c, kind, a) => {
-      const u = H / 1080, S = 128 * u, base = `italic 600 ${S}px "STIX Two Text"`, sup = `italic 600 ${S * .62}px "STIX Two Text"`;
+      const u = H / 1080;
       c.save(); c.globalAlpha = a; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
       centred(c, 'Only one exponent survives', `800 ${100 * u}px Inter`, 420 * u, C.ink);
-      const parts = [['x', base, 0], ['k', sup, -.45 * S], [' + ', base, 0], ['y', base, 0], ['k', sup, -.45 * S], [' = 1', base, 0]];
-      const adv = (s, f) => { c.font = f; return c.measureText(s).width + (f === sup ? .04 * S : 0); };
-      let x = (W - parts.reduce((w, [s, f]) => w + adv(s, f), 0)) / 2;
-      c.fillStyle = C.ink;
-      for (const [s, f, dy] of parts) { c.font = f; c.fillText(s, x, 610 * u + dy); x += adv(s, f); }
+      FX.rich(c, '$x^k + y^k = 1$', W / 2, 610 * u, 118 * u, { base: 'alphabetic', halo: false });   // LaTeX, from texpaths.js
       if (kind === 'title') centred(c, 'A line, a circle, a cubic, then curves with holes.', `500 ${44 * u}px Inter`, 800 * u, C.mute);
       else {
         centred(c, url, `700 ${54 * u}px Inter`, 830 * u, C.g1);
@@ -177,6 +175,12 @@ def main() -> int:
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
+    # The browser's cache and the video need room while rendering; a full disk once cost a finished video.
+    free = shutil.disk_usage(out.parent).free
+    if free < MIN_FREE:
+        print(f"only {free / 2**20:.0f} MiB free on the disk; the export needs about {MIN_FREE / 2**30:.0f} GiB", file=sys.stderr)
+        return 1
+    part = out.with_name(out.stem + ".part" + out.suffix)   # the old video stays until the new one is complete
     ffmpeg = subprocess.Popen(
         ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", str(a.fps), "-c:v", "png",
          "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p,"
@@ -184,7 +188,7 @@ def main() -> int:
          "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", str(a.crf), "-profile:v", "high",
          "-level:v", "4.2", "-g", str(2 * a.fps), "-maxrate", "20M", "-bufsize", "40M",
          "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
-         "-movflags", "+faststart", "-an", str(out)], stdin=subprocess.PIPE)
+         "-movflags", "+faststart", "-an", str(part)], stdin=subprocess.PIPE)
     ex = Handler.ex = Export(ffmpeg)
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Handler, directory=str(SITE)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -211,12 +215,16 @@ def main() -> int:
             srv.shutdown()
     if not finished or ex.error:
         ffmpeg.kill()
+        ffmpeg.wait()
+        part.unlink(missing_ok=True)
         print("export failed:", ex.error or "timed out", file=sys.stderr)
         return 1
     ffmpeg.stdin.close()
     if ffmpeg.wait() != 0:
+        part.unlink(missing_ok=True)
         print("ffmpeg failed", file=sys.stderr)
         return 1
+    part.replace(out)
     secs = ex.next / a.fps
     print(f"wrote {out} : {ex.next} frames, {secs:.2f} s, {out.stat().st_size / 2**20:.1f} MiB, "
           f"rendered in {time.time() - ex.t0:.0f} s", flush=True)

@@ -6,10 +6,8 @@ const END = 96;
 const on = (k, x) => topY(k, x);
 const rad = a => a * Math.PI / 180;
 const CH = [
-  { id: 'open', t: 0, sw: 0, chip: 'Cold open' }, { id: 'k1', t: 5.1, sw: 5.75, chip: 'k = 1 · line' },
-  { id: 'k2', t: 15.2, sw: 15.8, chip: 'k = 2 · circle' }, { id: 'k3', t: 32.2, sw: 32.8, chip: 'k = 3 · cubic' },
-  { id: 'k4', t: 56.3, sw: 57, chip: 'k = 4 · quartic' }, { id: 'k5', t: 67.9, sw: 68.5, chip: 'k = 5 · quintic' },
-  { id: 'finale', t: 73.6, sw: 74.2, chip: 'Finale' }, { id: 'twist', t: 83.9, sw: 84.4, chip: '2026 twist' }
+  { id: 'open', t: 0, sw: 0 }, { id: 'k1', t: 5.1, sw: 5.75 }, { id: 'k2', t: 15.2, sw: 15.8 }, { id: 'k3', t: 32.2, sw: 32.8 },
+  { id: 'k4', t: 56.3, sw: 57 }, { id: 'k5', t: 67.9, sw: 68.5 }, { id: 'finale', t: 73.6, sw: 74.2 }, { id: 'twist', t: 83.9, sw: 84.4 }
 ];
 Object.assign(POSE, {
   slashdn: [30, -10, -40, -30, 80, 55, -32, -32, 46, 12],
@@ -252,35 +250,36 @@ const STAMPS = [ // t0, t1, text, colour, fx, fy, rot, size factor
   [85.35, 86.9, 'PLOT TWIST', 'g0', .76, .3, -5, .9], [87.0, 89.6, 'SUBEXPONENTIAL?!', 'g0', .72, .3, -4, .72],
   [90.0, 91.9, 'ON PAPER', 'g2', .76, .3, 5, .85]
 ];
+// captions: text with $...$ formulas, which LaTeX typesets at build time (make tex)
 const CAP = [
-  [.3, 2.1, 'xᵏ + yᵏ = 1 over a finite field F_p'], [2.1, 5.6, 'which exponents give a group for cryptography?'],
-  [7.1, 8.1, 'k = 1: the line x + y = 1, genus 0'], [8.1, 10.3, 'adding points = sliding along the line'],
-  [10.3, 11.0, '(x₁, y₁) + (x₂, y₂) = (x₁ + x₂, y₁ + y₂ − 1)'], [11.0, 12.0, 'discrete log: given P and nP, find n'],
-  [12.0, 13.7, 'n = t_Q · t_P⁻¹ mod p: one extended Euclid'], [13.7, 15.8, 'trivial. Push the exponent.'],
-  [16.0, 19.0, 'k = 2: the circle, genus 0'], [19.2, 21.8, 'points of the circle are rotations'],
-  [22.0, 25.0, 'P + Q: the line through O parallel to PQ'], [25.0, 26.7, '(x₁x₂ − y₁y₂, x₁y₂ + x₂y₁): angles add'],
-  [26.7, 28.2, '(x, y) ↦ x + iy: the circle sits inside F_p* or F_p²*'], [28.2, 29.9, 'index calculus: factor over small primes'],
-  [29.9, 32.6, '128-bit security needs p ≈ 3072 bits'], [32.8, 36.0, 'k = 3: the circle bursts open'],
-  [36.0, 37.8, 'genus 1: both arms meet at one point O at infinity'], [37.8, 40.4, 'throw a line through P and Q'],
-  [40.4, 41.2, 'it meets the cubic exactly once more: 3 = 2 + 1'], [41.2, 42.7, 'negation is the mirror: −(x, y) = (y, x)'],
-  [42.7, 44.9, 'P + Q + R = O, so P + Q = −R = (y_R, x_R)'], [45.0, 46.8, 'no field to divide in: Euclid bounces off'],
-  [46.9, 48.8, 'no small primes for points: index calculus bounces off'], [49.0, 52.0, 'Pollard ρ: about √n random steps'],
-  [52.0, 53.5, '256-bit curve: about 2¹²⁶ steps. Exponential.'], [53.5, 55.5, 'only with p ≡ 1 (mod 3): for p ≡ 2 the cubic is supersingular'],
-  [55.5, 57.0, 'more exponent, more security?'], [57.2, 59.4, 'k = 4: the curve closes up, genus 3'],
-  [59.4, 61.0, 'a line through P and Q'], [61.0, 62.6, 'has two more points R₁, R₂ (here complex)'],
-  [62.6, 64.4, 'Bézout: 4 = 2 + 2. No canonical third point, no group law'], [64.4, 66.3, 'genus (k − 1)(k − 2)/2 = 3 holes'],
-  [66.3, 68.4, 'genus ≥ 2: only 96 symmetries, a group needs one per point'], [68.6, 70.8, 'k = 5: genus 6'],
+  [.3, 2.1, '$x^k + y^k = 1$ over a finite field $\\mathbb{F}_p$'], [2.1, 5.6, 'which exponents give a group for cryptography?'],
+  [7.1, 8.1, '$k = 1$: the line $x + y = 1$, genus $0$'], [8.1, 10.3, 'adding points = sliding along the line'],
+  [10.3, 11.0, '$(x_1, y_1) + (x_2, y_2) = (x_1 + x_2,\\, y_1 + y_2 - 1)$'], [11.0, 12.0, 'discrete log: given $P$ and $nP$, find $n$'],
+  [12.0, 13.7, '$n = t_Q\\, t_P^{-1} \\bmod p$: one extended Euclid'], [13.7, 15.8, 'trivial. Push the exponent.'],
+  [16.0, 19.0, '$k = 2$: the circle, genus $0$'], [19.2, 21.8, 'points of the circle are rotations'],
+  [22.0, 25.0, '$P + Q$: the line through $O$ parallel to $PQ$'], [25.0, 26.7, '$(x_1x_2 - y_1y_2,\\ x_1y_2 + x_2y_1)$: angles add'],
+  [26.7, 28.2, '$(x, y) \\mapsto x + iy$: the circle sits inside $\\mathbb{F}_p^\\times$ or $\\mathbb{F}_{p^2}^\\times$'], [28.2, 29.9, 'index calculus: factor over small primes'],
+  [29.9, 32.6, '128-bit security needs a 3072-bit $p$'], [32.8, 36.0, '$k = 3$: the circle bursts open'],
+  [36.0, 37.8, 'genus $1$: both arms meet at one point $O$ at infinity'], [37.8, 40.4, 'throw a line through $P$ and $Q$'],
+  [40.4, 41.2, 'it meets the cubic exactly once more: $3 = 2 + 1$'], [41.2, 42.7, 'negation is the mirror: $-(x, y) = (y, x)$'],
+  [42.7, 44.9, '$P + Q + R = O$, so $P + Q = -R = (y_R, x_R)$'], [45.0, 46.8, 'no field to divide in: Euclid bounces off'],
+  [46.9, 48.8, 'no small primes for points: index calculus bounces off'], [49.0, 52.0, 'Pollard $\\rho$: about $\\sqrt{n}$ random steps'],
+  [52.0, 53.5, '256-bit curve: about $2^{126}$ steps. Exponential.'], [53.5, 55.5, 'only with $p \\equiv 1 \\pmod 3$: for $p \\equiv 2$ the cubic is supersingular'],
+  [55.5, 57.0, 'more exponent, more security?'], [57.2, 59.4, '$k = 4$: the curve closes up, genus $3$'],
+  [59.4, 61.0, 'a line through $P$ and $Q$'], [61.0, 62.6, 'has two more points $R_1, R_2$ (here complex)'],
+  [62.6, 64.4, 'Bézout: $4 = 2 + 2$. No canonical third point, no group law'], [64.4, 66.3, 'genus $(k-1)(k-2)/2 = 3$ holes'],
+  [66.3, 68.4, 'genus $g \\geq 2$: only 96 symmetries, a group needs one per point'], [68.6, 70.8, '$k = 5$: genus $6$'],
   [70.8, 72.2, 'two points in, three candidates out'], [72.2, 73.9, 'the group survives only in the Jacobian'],
-  [73.9, 76.0, 'back to the only exponent that works'], [76.0, 77.2, 'k = 3: the elliptic curve'],
-  [80.5, 84.35, 'genus ≤ 1 ⇔ k ≤ 3, and genus 1 is the hard one'],
-  [84.45, 86.0, 'October 2026: claimed refutations of ETH'], [86.0, 88.0, 'late 2026: ECDLP in time 2ᵒ⁽ᵇ⁾ (Akshima et al.)'],
-  [88.0, 90.0, 'more claims: Kaarelson; deterministic (ePrint 2026/3020)'], [90.0, 92.0, 'genus 1 joins the subexponential club, on paper'],
-  [92.0, 93.6, 'it beats ρ only past about 2^(2^(10¹⁵)): no real key'], [93.6, END + 1, 'and attacks nobody has published? Unknown, by definition']
+  [73.9, 76.0, 'back to the only exponent that works'], [76.0, 77.2, '$k = 3$: the elliptic curve'],
+  [80.5, 84.35, '$g \\leq 1 \\iff k \\leq 3$, and genus $1$ is the hard one'],
+  [84.45, 86.0, 'October 2026: claimed refutations of ETH'], [86.0, 88.0, 'late 2026: ECDLP in time $2^{o(b)}$ (Akshima et al.)'],
+  [88.0, 90.0, 'more claims: Kaarelson; deterministic (ePrint 2026/3020)'], [90.0, 92.0, 'genus $1$ joins the subexponential club, on paper'],
+  [92.0, 93.6, 'it beats $\\rho$ only past about $2^{2^{10^{15}}}$: no real key'], [93.6, END + 1, 'and attacks nobody has published? Unknown, by definition']
 ];
 const SUMMARY = [
-  [77.2, 'g0', 'genus 0: a field in disguise, Euclid or index calculus', 'genus 0: a field in disguise'],
-  [78.2, 'g1', 'genus 1: the curve is the group, only √n attacks', 'genus 1: the group, √n attacks'],
-  [79.2, 'g2', 'genus ≥ 2: no group law on the curve, only the Jacobian', 'genus ≥ 2: no group law']
+  [77.2, 'g0', 'genus $0$: a field in disguise, Euclid or index calculus', 'genus $0$: a field in disguise'],
+  [78.2, 'g1', 'genus $1$: the curve is the group, only $\\sqrt{n}$ attacks', 'genus $1$: the group, $\\sqrt{n}$ attacks'],
+  [79.2, 'g2', 'genus $g \\geq 2$: no group law on the curve, only the Jacobian', 'genus $g \\geq 2$: no group law']
 ];
 const CAM = [ // t, x, y, zoom
   [0, 0, .45, 1], [5.25, 0, .45, 1], [5.7, -.25, 1.55, 1.28], [6.0, -.25, 1.5, 1.22], [6.6, 0, .45, 1],

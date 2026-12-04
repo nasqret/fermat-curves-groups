@@ -165,3 +165,82 @@ headless Chrome.
 - **Result.** `dist/fermat-curve-fight.mp4`: 6082 frames, 101.4 s, 38 MB (about 3.2 Mbit/s), rendered in four minutes.
   - It meets X's limits: at most 140 s, 512 MB, 60 fps and 1920 × 1200.
   - Impact flashes: 12, each at most 5 frames long, never more than 2 in any one second; the guideline allows 3.
+
+### The lab rebuilt, and every formula set in TeX
+
+The user's verdict on the previous version: the finite-field lab was "a terrible experience, lines not visible", and
+every formula should be rendered by LaTeX, "not the poor versions we see now".
+
+**The lab.**
+- **What a line over F_p looks like.** In the square [0, p − 1]², the p solutions of a line lie on parallel stripes
+  that wrap around the edges. The lab now draws those stripes.
+  - Lattice (Gauss–Lagrange) reduction of the basis (1, m), (0, p) gives the line's shortest direction (u, v).
+  - The stripes are u·y − v·x = c₀ + n·p, clipped to the square.
+  - Each stripe is thick ink over a paper halo, and the p points of the line are dots on it.
+  - The readout says how many pieces the line has.
+- **Interaction.**
+  - Tap P, then Q; tap P again for the tangent. Drag either point along the curve, with mouse or touch.
+  - Hovering with a mouse shows coordinates.
+  - Controls: k from 1 to 5, a prime slider from 7 to 103, Random pair, Walk multiples of P (all at once under
+    reduced motion) and Clear.
+  - The readout gives numbered steps: the count, the line's equation, R, the mirror image, the order of P.
+- **Labels.** KaTeX overlays, placed at the corner of the point that points across the line, and flipped at the edges.
+- **The first picture.** Chosen by score: a line in two or three pieces, a P of large order, the points spread
+  out, no degenerate sums.
+- **Bugs found by scripted tests** (puppeteer-core with the system Chrome: taps, drags, the tangent, keyboard):
+  - a tap after a drag was swallowed;
+  - SVG children stole pointer events;
+  - KaTeX's square-root sign vanished, because the ladder's `svg` styles also matched KaTeX's own SVG.
+    They now apply only to direct children.
+
+**TeX everywhere.**
+- **On the page: KaTeX 0.19.1, self-hosted** (`scripts/fetch_katex.py`, `make katex`).
+  - The release tarball is checked against the npm registry's sha512, and the CSS is rewritten to load woff2 only
+    (20 fonts, 545 KiB).
+  - `tex.js` typesets every `$...$` in the HTML and in the strings the scripts insert. Short formulas never break
+    across lines.
+- **In the animation: LaTeX at build time** (`scripts/typeset_tex.py`, `make tex`).
+  - Every `$...$` in the canvas sources is typeset by latex (Computer Modern and AMS fonts), then turned into glyph
+    outlines by dvisvgm.
+  - The outlines go into `infographic/texpaths.js` (195 formulas, 76 glyphs, 49 KiB) and are drawn with Path2D.
+  - `make check-js` fails when a canvas formula is missing from texpaths.js or stale in it.
+  - The title equation's exponent slots are marked with `\slot{}` and keep their animation.
+  - The video's title and end cards use the same outlines.
+- **Fonts.** STIX Two Text is gone, and so is Inter's Greek subset: no Greek letter remains outside a formula.
+  Text stays Inter, impact words Bangers.
+- **Licences.**
+  - KaTeX is MIT.
+  - Its fonts are MIT according to the katex-fonts repository, but each font's own name table names the SIL OFL 1.1,
+    with a Reserved Font Name. They are redistributed unmodified, with both notices.
+  - The LaTeX outlines come from the Computer Modern and AMS fonts (SIL OFL 1.1). Typeset output is a document,
+    which the OFL does not restrict.
+  - The footer credits say all this.
+
+**Smaller fixes.**
+- **Animation.** The "mirror y = x" label now sits left of the line, below the corner tag, and the corner tag has a
+  wider halo.
+- **Race chart.**
+  - One "128-bit security" label sits on the dashed line, with short labels at the two dots.
+  - On phones the legend moves to the empty top right, off the steep ρ line.
+- **Build.**
+  - `make site` no longer deletes `dist/`: it used to take the video with it.
+  - The video exporter writes to a temporary file, renames it only when complete, and refuses to start with less
+    than 1 GiB free.
+
+**Checks.**
+- `make check`: 116 tests, facts, PARI 18/18, JavaScript, formula coverage.
+- The whole timeline renders at every 1/30 s with no error and no missing formula.
+- Screenshots: 1280 and 360 px, light and dark.
+- No external request, no console message.
+- `og.png` was regenerated.
+
+**The video failed.** The re-render for X stopped at the end: the disk was full, and ffmpeg could not write the
+file's index.
+- The exporter then wrote straight to `dist/fermat-curve-fight.mp4`, so the previous video (with the old fonts) was
+  overwritten by an unplayable file, which was deleted.
+- Re-render with `make video` once about 1 GiB is free.
+
+**Before publishing.** I checked every third-party file before it went into the artifact:
+- KaTeX's JavaScript, CSS and licences were read in full;
+- the 20 KaTeX fonts were decoded: standard TrueType tables only, no metadata or private blocks, nothing appended;
+- the Bangers and Inter files are byte-identical to the ones already published.

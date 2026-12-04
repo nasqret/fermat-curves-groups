@@ -43,18 +43,20 @@ make all     # check, then the Jupyter Book and the PDF
 Requirements:
 - Python ≥ 3.10 with pytest;
 - jupyter-book 1.x for the book;
-- a TeX distribution with latexmk for the note;
+- a TeX distribution with latexmk for the note, and with `latex` and `dvisvgm` to retypeset the animation's formulas (`make tex`);
 - PARI/GP ≥ 2.15 for the cross-check;
 - Node.js for the JavaScript check.
 
-The infographic needs only a browser.
+The infographic needs only a browser. Every formula in it is typeset by TeX: KaTeX on the page, and LaTeX glyph
+outlines in the animation (generated into `infographic/texpaths.js` by `make tex`).
 
 ## Public page
 
 `make site` builds `dist/fermat/` and `dist/fermat.zip`. Upload the contents of `dist/fermat/` into a folder `fermat/` in the
 web root of the homesite, next to `doku.php`, by SFTP or SSH. The DokuWiki media manager cannot do this, because it rejects
 `.html` and `.js` files.
-- **No third-party requests.** The fonts are self-hosted, with their SIL Open Font License files (`scripts/fetch_fonts.py`).
+- **No third-party requests.** The text fonts are self-hosted with their SIL Open Font License files
+  (`scripts/fetch_fonts.py`), and so is KaTeX (`scripts/fetch_katex.py`).
 - **Share card.** `og.png` is rendered by the page itself (`scripts/make_og.py`).
 - **Live.** The page is at https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/. `make deploy` uploads it when the untracked `.deploy.mk` names the target.
 - **Video.** `make video` renders `dist/fermat-curve-fight.mp4` for X:
@@ -89,6 +91,11 @@ These are unrefereed preprints and are not verified here. The infographic's last
 - **Text, figures and notes: CC BY 4.0** ([LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt)). This covers `FACTS.md`, `facts/`,
   the book's chapters, `tex/`, `vault/`, `infographic/og.png`, `infographic/favicon.svg` and the other Markdown files.
 - **Fonts** in `infographic/fonts/`: SIL Open Font License 1.1, see the OFL files there.
+- **KaTeX** in `infographic/katex/`: MIT License (`LICENSE`).
+  - Its fonts are MIT (`LICENSE-fonts.txt`), and their own metadata also names the SIL Open Font License 1.1.
+  - They are redistributed unmodified.
+- **The animation's formula outlines** in `infographic/texpaths.js` are LaTeX output, set in the Computer Modern and
+  AMS fonts (SIL Open Font License 1.1).
 
 Copyright © 2026 Bartosz Naskręcki. To credit the text or figures, cite: Bartosz Naskręcki, *Fermat curves as
 cryptographic groups* (2026), https://github.com/nasqret/fermat-curves-groups, CC BY 4.0.
