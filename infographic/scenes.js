@@ -274,7 +274,7 @@ const CAP = [
   [73.9, 76.0, 'back to the only exponent that works'], [76.0, 77.2, 'k = 3: the elliptic curve'],
   [80.5, 84.35, 'genus ≤ 1 ⇔ k ≤ 3, and genus 1 is the hard one'],
   [84.45, 86.0, 'October 2026: claimed refutations of ETH'], [86.0, 88.0, 'late 2026: ECDLP in time 2ᵒ⁽ᵇ⁾ (Akshima et al.)'],
-  [88.0, 90.0, 'then Kaarelson; then deterministic (ePrint 2026/3020)'], [90.0, 92.0, 'genus 1 joins the subexponential club, on paper'],
+  [88.0, 90.0, 'more claims: Kaarelson; deterministic (ePrint 2026/3020)'], [90.0, 92.0, 'genus 1 joins the subexponential club, on paper'],
   [92.0, 93.6, 'it beats ρ only past about 2^(2^(10¹⁵)): no real key'], [93.6, END + 1, 'and attacks nobody has published? Unknown, by definition']
 ];
 const SUMMARY = [

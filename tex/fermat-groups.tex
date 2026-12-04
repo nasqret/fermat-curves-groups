@@ -1,0 +1,1079 @@
+% Why elliptic curves are inevitable: the Fermat family x^k + y^k = 1 as cryptographic groups.
+% Every number is quoted from FACTS.md / facts/facts.json or from a computation in the companion
+% Jupyter Book (book/). Build:  latexmk -pdf -interaction=nonstopmode fermat-groups.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepackage{seqsplit}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{cblue}{HTML}{257DE0}
+\definecolor{corange}{HTML}{F47230}
+\definecolor{cgreen}{HTML}{00B894}
+\definecolor{linkblue}{HTML}{1D5FAE}
+\hypersetup{colorlinks=true, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue,
+  pdftitle={Why elliptic curves are inevitable}, pdfauthor={Fermat curves project}}
+
+% sgn for the real pictures of the odd Fermat curves
+\pgfplotsset{/pgf/declare function={sgn(\x) = (\x > 0) - (\x < 0);}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\Gm}{\mathbb{G}_m}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\PGU}{PGU}
+\newcommand{\legendre}[2]{\Bigl(\frac{#1}{#2}\Bigr)}
+\newcommand{\bignum}[1]{\seqsplit{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\runin}[1]{\par\addvspace{\medskipamount}\noindent\textbf{#1}\enspace\ignorespaces}
+
+\title{Why elliptic curves are inevitable:\\[3pt]
+  the Fermat family $x^k + y^k = 1$ as cryptographic groups}
+\author{Fermat curves project}
+\date{December 2026}
+
+\flushbottom
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each degree $k$ we ask two questions about the Fermat curve $C_k\colon x^k + y^k = 1$ over a
+finite field $\F_p$. Does it carry a group law given by rational functions? If so, how hard is the
+discrete logarithm problem (DLP) in that group? The answers follow the genus $g = (k-1)(k-2)/2$.
+For $k = 1$ the curve is the additive group, and its DLP takes one extended Euclidean algorithm.
+For $k = 2$ the circle is a one-dimensional torus inside the multiplicative group of a finite
+field, and its DLP falls to index calculus in subexponential time. For $k = 3$ the curve is an
+elliptic curve, isomorphic to $y^2 = x^3 - 432$. Its group law has the closed form $R = bP - aQ$,
+and in the refereed literature up to 2025 the best known attack on a well-chosen curve, Pollard's
+$\rho$, is exponential. For $k \ge 4$ the genus is at least $3$ and the curve carries no group law
+at all. The group that survives, the Jacobian, splits into elliptic curves for $k = 4$, and in
+general it is weaker than an elliptic curve of the same size. Unrefereed preprints of late 2026
+claim subexponential algorithms for elliptic curves over prime fields. We report them as claims:
+the ordering of the family survives them, and $\rho$ still wins at every practical size. We also show that over the field of secp256k1 the Fermat cubic is exactly the
+quadratic twist of secp256k1, and we describe a toy 256-bit curve, Fermat-255.
+\end{abstract}
+
+% ---------------------------------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+
+Fix a prime $p \ge 5$ and, for $k \ge 1$, consider the Fermat curve
+\[
+  C_k\colon\ x^k + y^k = 1, \qquad\text{projectively}\qquad X^k + Y^k = Z^k .
+\]
+For $p \nmid k$ the projective curve is smooth, because the partial derivatives $kX^{k-1}$,
+$kY^{k-1}$ and $-kZ^{k-1}$ vanish together only at $(0,0,0)$. So it is a smooth plane curve of
+degree $k$, and its genus is
+\begin{equation}\label{eq:genus}
+  g(C_k) = \frac{(k-1)(k-2)}{2} = 0,\ 0,\ 1,\ 3,\ 6,\ 10,\ 15 \qquad (k = 1, \dots, 7).
+\end{equation}
+For each $k$ we ask whether $C_k$ is a group in a way that is useful for cryptography. Is there a
+group law given by rational functions, and how hard is the discrete logarithm problem in it? The
+answers are collected in Table~\ref{tab:overview}, and Figure~\ref{fig:real} shows the real curves.
+
+\runin{Thesis.} A curve can carry an algebraic group law only if its genus is at most one
+(Theorem~\ref{thm:genus}). In the Fermat family this means $k \le 3$. The three groups that exist
+have discrete logarithms of three different difficulties: polynomial for $k = 1$, subexponential
+for $k = 2$ and, in the refereed literature up to 2025, exponential for $k = 3$. Elliptic curves
+are therefore the \emph{last} members of the family that are groups, and the \emph{first} for
+which, until 2026, no subexponential attack was known. Within this family, as in practice,
+elliptic curves are inevitable.
+
+\runin{The classical picture.} In the refereed literature up to 2025, the best known algorithms
+for the DLP on a general elliptic curve were generic. In a group of prime order $n$, Pollard's
+$\rho$ method~\cite{Pollard,Teske} needs about $\sqrt{\pi n/2}$ steps for the plain walk and about
+$\sqrt{\pi n/4}$ with the negation map, which is exponential in $\log n$. Subexponential or
+polynomial attacks existed only for special curves:
+\begin{itemize}[nosep]
+  \item curves of small embedding degree, via the pairing reductions of Menezes--Okamoto--Vanstone
+    and Frey--R\"uck~\cite{MOV,FreyRuck};
+  \item anomalous curves with $\#E(\F_p) = p$ (Smart~\cite{SmartAnomalous}, Semaev, Satoh--Araki).
+\end{itemize}
+The Fermat cubic belongs to the first family exactly when $p \equiv 2 \pmod 3$
+(Proposition~\ref{prop:supersingular}). It should be used with $p \equiv 1 \pmod 3$ only.
+
+\runin{The 2026 twist.} Since October 2026, unrefereed preprints~\cite{Akshima,Kaarelson,LiuZhangRen}
+claim subexponential algorithms for the DLP on elliptic curves over prime fields.
+Section~\ref{sec:twist} reports these claims, which are not verified here, and what they do to the
+thesis.
+
+\runin{Sources.} Every number in this note is quoted from the project's fact sheet
+\texttt{FACTS.md} and its machine-readable form \texttt{facts/facts.json}. These are written by
+\texttt{scripts/verify\_facts.py} and checked by the test suite \texttt{tests/test\_groups.py}
+(116 tests). A few further values are computed in the executable companion book (\texttt{book/}),
+which recomputes every quoted number at build time and asserts that it agrees with the fact sheet.
+Independently, the PARI/GP script \texttt{scripts/verify\_pari.gp} cross-checks 18 claims of the
+fact sheet.
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}c c L{4.3cm} L{3.6cm} L{3.7cm}@{}}
+\toprule
+$k$ & $g$ & group on the curve & best known DLP attack & cost \\
+\midrule
+$1$ & $0$ & $\Ga = (\F_p, +)$ & one extended Euclid & polynomial, $O(\log^2 p)$ \\
+$2$ & $0$ & torus: $\F_p^*$ or the norm-one subgroup of $\F_{p^2}^*$ & index calculus, number field sieve
+  & subexponential, $L_p[\frac13, (\frac{64}{9})^{1/3}]$ (split case) \\
+$3$ & $1$ & elliptic curve $\cong \{y^2 = x^3 - 432\}$ & Pollard $\rho$ (generic) & exponential, $\approx\sqrt{\pi n/4}$;
+  claimed $2^{O(b/(\log b)^{1/4})}$ (2026) \\
+$\ge 4$ & $\ge 3$ & none; the Jacobian (dimension $g$) takes over & splitting ($k = 4$); index calculus in genus~3
+  & no gain over $k = 3$ \\
+\bottomrule
+\end{tabular}
+\caption{The Fermat family as a source of groups. Here $n$ is the prime order of the subgroup
+attacked and $b$ the bit length of $p$. The circle's cost is for $p \equiv 1 \pmod 4$; for
+$p \equiv 3 \pmod 4$ it is $L_{p^2}[\frac13]$ (Section~\ref{sec:circle}). The claimed bound for
+$k = 3$ is from unrefereed 2026 preprints (Section~\ref{sec:twist}).}
+\label{tab:overview}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=5 by 1, horizontal sep=0.32cm},
+  width=2.75cm, height=2.75cm, scale only axis,
+  xmin=-2, xmax=2, ymin=-2, ymax=2,
+  axis lines=middle, axis line style={black!25, line width=0.4pt, -},
+  xtick=\empty, ytick=\empty,
+  title style={font=\small, yshift=-0.6ex},
+  clip=true,
+]
+\nextgroupplot[title={$k = 1$, $g = 0$}]
+  \addplot[cblue, line width=1pt, domain=-2:2, samples=2] {1 - x};
+  \addplot[only marks, mark=*, mark size=1.1pt] coordinates {(1,0) (0,1)};
+\nextgroupplot[title={$k = 2$, $g = 0$}]
+  \addplot[cblue, line width=1pt, domain=0.5:360.5, samples=361, variable=\t]
+    ({cos(\t)}, {sin(\t)});
+  \addplot[only marks, mark=*, mark size=1.1pt] coordinates {(1,0) (0,1)};
+\nextgroupplot[title={$k = 3$, $g = 1$}]
+  \addplot[black!40, dashed, domain=-2:2, samples=2] {-x};
+  \addplot[cblue, line width=1pt, domain=-2:2, samples=400]
+    {sgn(1 - x*x*x) * abs(1 - x*x*x)^(1/3)};
+  \addplot[only marks, mark=*, mark size=1.1pt] coordinates {(1,0) (0,1)};
+\nextgroupplot[title={$k = 4$, $g = 3$}]
+  \addplot[cblue, line width=1pt, domain=0.5:360.5, samples=361, variable=\t]
+    ({sgn(cos(\t)) * abs(cos(\t))^(0.5)}, {sgn(sin(\t)) * abs(sin(\t))^(0.5)});
+  \addplot[only marks, mark=*, mark size=1.1pt] coordinates {(1,0) (0,1)};
+\nextgroupplot[title={$k = 5$, $g = 6$}]
+  \addplot[black!40, dashed, domain=-2:2, samples=2] {-x};
+  \addplot[cblue, line width=1pt, domain=-2:2, samples=400]
+    {sgn(1 - x*x*x*x*x) * abs(1 - x*x*x*x*x)^(1/5)};
+  \addplot[only marks, mark=*, mark size=1.1pt] coordinates {(1,0) (0,1)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{The real Fermat curves $x^k + y^k = 1$ for $k = 1, \dots, 5$ on $[-2, 2]^2$, with the
+points $(1, 0)$ and $(0, 1)$. For even $k$ the picture is $|x|^k + |y|^k = 1$, drawn as
+$(\operatorname{sgn}\cos t\,|\cos t|^{2/k}, \operatorname{sgn}\sin t\,|\sin t|^{2/k})$. For odd $k$ it is
+the graph $y = \operatorname{sgn}(1 - x^k)\,|1 - x^k|^{1/k}$, with the asymptote $x + y = 0$ dashed
+for $k = 3, 5$. Only the first three curves are groups.}
+\label{fig:real}
+\end{figure}
+
+% ---------------------------------------------------------------------------------------------
+\section{Which curves are groups?}\label{sec:genus}
+
+A \emph{group law on a curve} means here an algebraic group structure, with multiplication and
+inverse given by morphisms, either on the whole curve or on a dense open subset of it.
+
+\begin{theorem}[algebraic groups have genus at most one]\label{thm:genus}
+Let $K$ be a perfect field, such as $\F_p$ or $\Q$, and let $C$ be a smooth projective
+geometrically irreducible curve over $K$.
+\begin{enumerate}[label=\textup{(\alph*)}, nosep]
+  \item If $C$ is an algebraic group, then $g(C) = 1$.
+  \item If a dense open subset $U \subsetneq C$ is a connected one-dimensional algebraic group, then
+    $g(C) = 0$.
+\end{enumerate}
+In particular, for $k \ge 4$ and $p \nmid k$, no group law given by rational functions exists on
+$C_k$, nor on any dense open subset of it.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(a)~A group variety is homogeneous. Translating a non-zero tangent vector at the identity gives a
+vector field that vanishes nowhere, so the tangent bundle is trivial. For a curve this forces
+$\deg K_C = 2g - 2 = 0$, that is, $g = 1$.
+
+(b)~A proper open subset of a projective curve is affine, so $U$ is a connected one-dimensional
+affine group. Over a perfect field such a group is $\Ga$, $\Gm$ or a norm-one torus of a quadratic
+extension. Each of these is an open subset of a curve of genus $0$: of $\PP^1$, or of a conic with a
+rational point (the identity). The smooth projective model of a function field is unique, so
+$g(C) = 0$.
+
+A second argument for $g \le 1$ uses automorphisms. Translations by the infinitely many points of
+$U(\overline K)$ are automorphisms of $U$. On a smooth projective curve a birational self-map is an
+automorphism, so they extend to infinitely many automorphisms of $C$. For $g \ge 2$, however,
+$\Aut(C)$ is finite: in characteristic $0$, Hurwitz's bound gives $|\Aut(C)| \le 84(g - 1)$, and
+finiteness holds in every characteristic.
+\end{proof}
+
+\begin{remark}\label{rem:perfect}
+The hypothesis that $K$ is perfect is needed only in~(b). Over imperfect fields some forms of
+$\Ga$ have a regular completion of positive genus. In the Fermat family the dichotomy is visible.
+$C_1$ is $\PP^1$ minus one point (a copy of $\Ga$). The affine circle $C_2$ is a conic minus the
+two points at infinity (a torus). $C_3$ is the whole projective curve. For $k \ge 4$ there is no
+group at all.
+\end{remark}
+
+\begin{corollary}\label{cor:kle3}
+For $p \nmid k$, the Fermat curve $C_k$ carries an algebraic group law, on the curve or on a dense
+open subset, only if $k \le 3$.
+\end{corollary}
+
+% ---------------------------------------------------------------------------------------------
+\section{\texorpdfstring{$k = 1$}{k = 1}: the line and the additive group}\label{sec:line}
+
+The projective closure of $C_1$ is the line $X + Y = Z$. It has genus $0$, and $C_1$ is $\PP^1$
+minus the point $(1 : -1 : 0)$. With identity $O = (0, 1)$ put
+\[
+  (x_1, y_1) \oplus (x_2, y_2) = (x_1 + x_2,\ y_1 + y_2 - 1), \qquad \ominus(x, y) = (-x,\ 2 - y).
+\]
+
+\begin{proposition}\label{prop:line}
+The map $t \mapsto (t, 1 - t)$ is an isomorphism from $\Ga(\F_p) = (\F_p, +)$ onto $C_1(\F_p)$. In
+particular $\#C_1(\F_p) = p$. Suppose $P = (t_P, 1 - t_P)$ with $t_P \ne 0$ and $Q = n \cdot P$.
+Then $n \equiv t_Q\, t_P^{-1} \pmod p$.
+\end{proposition}
+
+\begin{proof}
+We have $(t_1, 1 - t_1) \oplus (t_2, 1 - t_2) = (t_1 + t_2, 1 - t_1 - t_2)$, and the map is
+bijective. Scalar multiplication multiplies the coordinate: $n \cdot (t, 1 - t) = (nt, 1 - nt)$.
+\end{proof}
+
+The discrete logarithm therefore costs one modular inversion. That is $O(\log p)$ division steps
+of the extended Euclidean algorithm and $O(\log^2 p)$ bit operations. The companion book recovers
+random logarithms instantly, even modulo the Mersenne prime $2^{3217} - 1$, which it certifies by
+the Lucas--Lehmer test. A law that is linear in the coordinates gives no security: the coordinates
+themselves reveal the exponent.
+
+% ---------------------------------------------------------------------------------------------
+\section{\texorpdfstring{$k = 2$}{k = 2}: the circle is a torus}\label{sec:circle}
+
+On $C_2\colon x^2 + y^2 = 1$ take the identity $O = (1, 0)$ and the law of angle addition,
+\[
+  (x_1, y_1) \oplus (x_2, y_2) = (x_1 x_2 - y_1 y_2,\ x_1 y_2 + x_2 y_1), \qquad \ominus(x, y) = (x, -y).
+\]
+In the notation $z = x + iy$, in the ring $K[i] = K[t]/(t^2 + 1)$ with $\bar z = x - iy$, the
+circle is $z\bar z = 1$ and $\oplus$ is multiplication.
+
+\begin{remark}[parallel chords]\label{rem:chords}
+For $P \ne Q$ on $C_2$, the line through $O$ parallel to $PQ$ meets $C_2$ in exactly one more
+point, and that point is $P \oplus Q$. Indeed, put $d = z_2 - z_1$. The point $1 + s\,d$ lies on
+the circle exactly when $s = 0$ or $s = -(d + \bar d)/(d \bar d)$, and the second value gives the
+point $-d/\bar d$. Since $\bar d = z_2^{-1} - z_1^{-1} = -d/(z_1 z_2)$, this point is $z_1 z_2$.
+\end{remark}
+
+\begin{proposition}[point count]\label{prop:circlecount}
+For an odd prime $p$, $\#C_2(\F_p) = p - \legendre{-1}{p}$. This is $p - 1$ if $p \equiv 1 \pmod 4$
+and $p + 1$ if $p \equiv 3 \pmod 4$. The projective conic $X^2 + Y^2 = Z^2$ always has $p + 1$
+points.
+\end{proposition}
+
+\begin{proof}
+The line of slope $t$ through $(-1, 0)$ meets $C_2$ again at
+$\bigl(\frac{1 - t^2}{1 + t^2}, \frac{2t}{1 + t^2}\bigr)$. Every affine point other than $(-1, 0)$
+arises this way from exactly one $t \in \F_p$ with $1 + t^2 \ne 0$, and there are
+$p - 1 - \legendre{-1}{p}$ such $t$. Adding $(-1, 0)$ gives the count. At infinity, $X^2 + Y^2 = 0$
+has $1 + \legendre{-1}{p}$ solutions.
+\end{proof}
+
+\begin{theorem}[the circle is a torus]\label{thm:torus}
+Let $\varphi(x, y) = x + iy$.
+\begin{enumerate}[label=\textup{(\roman*)}, nosep]
+  \item If $p \equiv 1 \pmod 4$, choose $i \in \F_p$ with $i^2 = -1$. Then $\varphi$ is an
+    isomorphism $C_2(\F_p) \to \F_p^*$ (the split torus $\Gm$), with inverse
+    $z \mapsto \bigl(\frac{z + z^{-1}}{2}, \frac{z - z^{-1}}{2i}\bigr)$.
+  \item If $p \equiv 3 \pmod 4$, then $\varphi$ maps $C_2(\F_p)$ isomorphically onto the norm-one
+    subgroup $\{z \in \F_{p^2}^* : z^{p+1} = 1\}$ of $\F_{p^2} = \F_p[i]$. This is a cyclic group
+    of order $p + 1$ (the non-split torus).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The map $\varphi$ turns the law into multiplication, and $(x + iy)(x - iy) = x^2 + y^2 = 1$.
+In case~(i), $z = x + iy$ and $z^{-1} = x - iy$ recover $x$ and $y$. Conversely, for every
+$z \in \F_p^*$ the displayed pair lies on the circle. In case~(ii) we have $i^p = -i$, so the
+Frobenius is conjugation and $z^{p+1} = z\bar z = x^2 + y^2$. The norm map
+$\F_{p^2}^* \to \F_p^*$ is onto, so its kernel has $(p^2 - 1)/(p - 1) = p + 1$ elements. By
+Proposition~\ref{prop:circlecount} this is exactly $\#C_2(\F_p)$. The kernel is cyclic, being a
+subgroup of $\F_{p^2}^*$.
+\end{proof}
+
+\runin{The discrete logarithm.} By Theorem~\ref{thm:torus}, the DLP on the circle is a DLP in
+$\F_p^*$ or in $\F_{p^2}^*$, and the transfer costs nothing. In a finite field, index calculus
+applies. Field elements lift to integers and can be factored over a factor base of small primes
+$\ell$. Each relation $\gamma^r \equiv \prod \ell^{e_\ell}$ gives a linear equation for the unknowns
+$\log_\gamma \ell$, and one smooth value $h\gamma^s$ then yields $\log_\gamma h$.
+For large prime fields the best algorithm is the number field sieve. Gordon's
+version~\cite{Gordon} runs in $L_p[\frac13, 3^{2/3}]$, where $3^{2/3} \approx 2.08$.
+Schirokauer~\cite{Schirokauer} lowered the constant to $(64/9)^{1/3}$:
+\begin{equation}\label{eq:nfs}
+  L_p\Bigl[\tfrac13, \bigl(\tfrac{64}{9}\bigr)^{1/3}\Bigr]
+  \approx \exp\Bigl(1.923\,(\ln p)^{1/3} (\ln \ln p)^{2/3}\Bigr).
+\end{equation}
+This is subexponential in $\log p$. Without the $o(1)$ term it gives about $2^{46.7}$ operations
+for a $256$-bit $p$ and $2^{138.7}$ for a $3072$-bit $p$. NIST SP 800-57~\cite{NIST} pairs 128-bit
+security with $3072$-bit prime fields, and by Theorem~\ref{thm:torus}(i) these are circles with
+$p \equiv 1 \pmod 4$.
+
+For $p \equiv 3 \pmod 4$ the logarithm lives in $\F_{p^2}^*$, so the relevant cost is
+$L_{p^2}[\frac13]$, from the variants of the number field sieve for $\F_{p^2}$. It is still
+subexponential. The project's code (\texttt{index\_calculus}) implements and tests only the split
+case. The companion book runs the whole attack on circles with $p = 4q + 1$ of 28, 32 and 36 bits:
+transfer to $\F_p^*$, index calculus modulo $q$, brute force modulo $4$, and the Chinese remainder
+theorem. Each run takes a fraction of a second (timings are machine- and seed-dependent).
+Genus $0$ is the problem. A torus lives inside a
+finite field, and the finite field brings along the integers, unique factorisation and smoothness.
+
+% ---------------------------------------------------------------------------------------------
+\section{\texorpdfstring{$k = 3$}{k = 3}: the Fermat cubic is an elliptic curve}\label{sec:cubic}
+
+The cubic $E\colon X^3 + Y^3 = Z^3$ is smooth for $p \ne 3$ and has genus $1$. Its identity is
+the point at infinity $O = (1 : -1 : 0)$. This point is a flex: the tangent at $O$ is $X + Y = 0$,
+and on that line $X^3 + Y^3 - Z^3 = -Z^3$ has the triple root $Z = 0$. In the affine picture
+$x^3 + y^3 = 1$ the tangent is the asymptote $x + y = 0$, and both ends of the real curve run into
+$O$ along it (Figure~\ref{fig:real}). Because $O$ is a flex, the chord-and-tangent construction
+gives a group in which $P \oplus Q \oplus R = O$ exactly when $P$, $Q$ and $R$ are collinear,
+counted with multiplicity~\cite[Ch.~III]{Silverman}.
+
+\subsection{Negation and the chord formula}
+
+\begin{proposition}[negation]\label{prop:negation}
+$\ominus(x, y) = (y, x)$: the inverse of a point is its mirror image in the line $y = x$.
+\end{proposition}
+
+\begin{proof}
+Since $O$ is a flex, $\ominus P$ is the third point of $E$ on the line $OP$. The lines through
+$O$ are the lines $x + y = s$, together with the line at infinity. On $x + y = s$ we have
+$x^3 + (s - x)^3 - 1 = 3s x^2 - 3s^2 x + (s^3 - 1)$, a quadratic in $x$ with root sum $s$.
+So the root next to $x_0$ is $s - x_0 = y_0$, and the other point is $(y_0, x_0)$. No affine point
+has $s = 0$, since $x^3 + (-x)^3 = 0 \ne 1$.
+\end{proof}
+
+\begin{proposition}[the chord formula]\label{prop:chord}
+Let $P = (X_1 : Y_1 : Z_1) \ne Q = (X_2 : Y_2 : Z_2)$ be points of $E$ and put
+\[
+  a = X_1^2 X_2 + Y_1^2 Y_2 - Z_1^2 Z_2, \qquad b = X_1 X_2^2 + Y_1 Y_2^2 - Z_1 Z_2^2 .
+\]
+Then the third intersection of the line $PQ$ with $E$ is $R = bP - aQ$, and $P \oplus Q = \ominus R$.
+\end{proposition}
+
+\begin{proof}
+Let $F = X^3 + Y^3 - Z^3$ and expand $F$ at the point $\lambda P + \mu Q$ of the line:
+\[
+  F(\lambda P + \mu Q) = \lambda^3 F(P) + 3\lambda^2\mu\, a + 3\lambda\mu^2\, b + \mu^3 F(Q)
+  = 3\lambda\mu\,(\lambda a + \mu b),
+\]
+because $F(P) = F(Q) = 0$. The three roots $(\lambda : \mu)$ are $(1 : 0)$, $(0 : 1)$ and
+$(b : -a)$, that is, $P$, $Q$ and $bP - aQ$. If $a = b = 0$, the whole line would lie inside $E$,
+which is impossible for an irreducible cubic.
+\end{proof}
+
+The tangent case $P = Q$ is handled the same way, using a second point on the tangent line. The
+identity in the proof is a polynomial identity, and the companion book checks it, together with
+collinearity, the group axioms and $P \oplus Q = \ominus R$, on random triples over $\F_{1009}$.
+After the substitution $Z \mapsto -Z$, the Fermat cubic is the member $X^3 + Y^3 + Z^3 = 0$ of the
+Hessian family $X^3 + Y^3 + Z^3 = 3dXYZ$. Hessian curves have symmetric addition formulas, which
+were proposed as a defence against side-channel attacks~\cite{SmartHessian,JoyeQuisquater}.
+
+\begin{example}[the real picture]\label{ex:real}
+For $P = (-0.15, 1.0011)$ and $Q = (0.95, 0.5225)$, the chord formula gives $R = (-1.3793, 1.5360)$.
+Hence $P \oplus Q = \ominus R = (1.5360, -1.3793)$; see Figure~\ref{fig:chord}.
+\end{example}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=6.6cm, height=6.6cm, scale only axis, axis equal image,
+  xmin=-1.9, xmax=1.9, ymin=-1.9, ymax=1.9,
+  axis lines=middle, axis line style={black!25, line width=0.4pt, -},
+  xtick=\empty, ytick=\empty, clip=true,
+]
+  \addplot[black!40, dashed, domain=-1.9:1.9, samples=2] {x};
+  \addplot[cblue, line width=1pt, domain=-1.9:1.9, samples=400]
+    {sgn(1 - x*x*x) * abs(1 - x*x*x)^(1/3)};
+  \addplot[black!60, line width=0.6pt, domain=-0.25:1.4, samples=2, variable=\s]
+    ({-1.3793 + 2.3293*\s}, {1.5360 - 1.0135*\s});
+  \addplot[corange, line width=0.8pt, domain=0:1, samples=2, variable=\s]
+    ({-1.3793 + 2.9153*\s}, {1.5360 - 2.9153*\s});
+  \addplot[only marks, mark=*, mark size=1.8pt] coordinates {(-0.15,1.0011) (0.95,0.5225)};
+  \addplot[only marks, mark=*, mark size=1.8pt, black!55] coordinates {(-1.3793,1.5360)};
+  \addplot[only marks, mark=*, mark size=2.2pt, corange] coordinates {(1.5360,-1.3793)};
+  \node[above=2pt, font=\small] at (axis cs:-0.15,1.0011) {$P$};
+  \node[above right, font=\small] at (axis cs:0.95,0.5225) {$Q$};
+  \node[above right, font=\small] at (axis cs:-1.3793,1.5360) {$R = bP - aQ$};
+  \node[below left, font=\small] at (axis cs:1.5360,-1.3793) {$P \oplus Q = \ominus R$};
+  \node[below right, font=\footnotesize, black!60] at (axis cs:1.25,1.25) {$y = x$};
+\end{axis}
+\end{tikzpicture}
+\caption{Chord and tangent on $x^3 + y^3 = 1$ with the points of Example~\ref{ex:real}. The line
+through $P$ and $Q$ meets the cubic a third time at $R = bP - aQ$. Reflecting $R$ in $y = x$ gives
+$P \oplus Q$.}
+\label{fig:chord}
+\end{figure}
+
+\subsection{The Weierstrass model}
+
+\begin{proposition}[Weierstrass form]\label{prop:weierstrass}
+For $p \ne 2, 3$, the map
+\[
+  (X : Y : Z) \longmapsto (x, y) = \Bigl(\frac{12 Z}{X + Y},\ \frac{36 (X - Y)}{X + Y}\Bigr), \qquad O \mapsto \infty,
+\]
+is an isomorphism of elliptic curves from $E$ onto $y^2 = x^3 - 432$, which has $j = 0$. Its
+inverse is $(x, y) \mapsto \bigl(\frac{36 + y}{6x}, \frac{36 - y}{6x}\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Put $s = X + Y$ and $d = X - Y$. Then $X^2 - XY + Y^2 = (s^2 + 3d^2)/4$, so
+$X^3 + Y^3 = s\,(s^2 + 3d^2)/4$, and on $E$ this equals $Z^3$. Hence
+$x^3 = 1728 Z^3/s^3 = 432\,(s^2 + 3d^2)/s^2$, and $x^3 - 432 = 1296\, d^2/s^2 = y^2$. Only $O$ has
+$s = 0$. From $x = 12Z/s$ and $y = 36d/s$ we get $36 + y = 72X/s$ and $6x = 72Z/s$, which gives
+the inverse. An isomorphism of curves sending $O$ to $\infty$ is a group
+isomorphism~\cite[Ch.~III]{Silverman}.
+\end{proof}
+
+The test \texttt{test\_cubic\_matches\_weierstrass} checks the isomorphism, and that it is a
+homomorphism, on all pairs of points for the $14$ primes $5$, $7$, $11$, $13$, $17$, $19$, $23$,
+$29$, $31$, $37$, $43$, $61$, $67$, $73$.
+
+\subsection{Counting points}
+
+\begin{theorem}[Gauss]\label{thm:gauss}
+Let $p \ge 5$ be prime. If $p \equiv 2 \pmod 3$, then $\#E(\F_p) = p + 1$. If $p \equiv 1 \pmod 3$,
+write $4p = A^2 + 27B^2$ with $A \equiv 1 \pmod 3$; this determines $A$. Then
+$\#E(\F_p) = p + 1 + A$, and the affine curve $x^3 + y^3 = 1$ has $p - 2 + A$ points.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+If $p \equiv 2 \pmod 3$, cubing is a bijection of $\F_p$. So every $x$ has exactly one $y$ with
+$y^3 = 1 - x^3$, which gives $p$ affine points, and $X^3 + Y^3 = 0$ has the single point
+$(1 : -1 : 0)$ at infinity.
+
+If $p \equiv 1 \pmod 3$, let $\chi$ be a cubic character of $\F_p^*$. The number of $x$ with
+$x^3 = u$ is $1 + \chi(u) + \bar\chi(u)$. Summing over $u + v = 1$ gives
+$N = p - 2 + 2\operatorname{Re} J(\chi, \chi)$ affine points, where $J$ is the Jacobi sum; we use
+$J(\chi, \bar\chi) = -\chi(-1) = -1$. Write $J(\chi, \chi) = a + b\omega$ with $|J|^2 = p$,
+$a \equiv -1$ and $b \equiv 0 \pmod 3$. Then $A = 2a - b$ satisfies $A \equiv 1 \pmod 3$ and
+$4p = A^2 + 27(b/3)^2$, so $N = p - 2 + A$~\cite[Ch.~8]{IrelandRosen}, \cite{Weil}. Finally,
+$X^3 = -Y^3$ has three points at infinity.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}l *{11}{r}@{}}
+\toprule
+$p$ & 7 & 13 & 19 & 31 & 37 & 43 & 61 & 67 & 73 & 79 & 97 \\
+$A$ & 1 & $-5$ & 7 & 4 & $-11$ & $-8$ & 1 & $-5$ & 7 & $-17$ & 19 \\
+$B$ & 1 & 1 & 1 & 2 & 1 & 2 & 3 & 3 & 3 & 1 & 1 \\
+$\#E(\F_p) = p + 1 + A$ & 9 & 9 & 27 & 36 & 27 & 36 & 63 & 63 & 81 & 63 & 117 \\
+$\#E(\F_p)/9$ & 1 & 1 & 3 & 4 & 3 & 4 & 7 & 7 & 9 & 7 & 13 \\
+\bottomrule
+\end{tabular}
+\caption{Gauss's formula for the primes $p \equiv 1 \pmod 3$ below $100$. The orders are those in
+\texttt{facts.json}, and they agree with brute-force counts. The companion book checks the formula
+against brute force for every prime $5 \le p < 2000$.}
+\label{tab:gauss}
+\end{table}
+
+\begin{proposition}[the nine flexes]\label{prop:flexes}
+The flexes of $E$ are the nine points with $XYZ = 0$: $(0 : \zeta : 1)$, $(\zeta : 0 : 1)$ and
+$(-\zeta : 1 : 0)$ with $\zeta^3 = 1$. They form the $3$-torsion $E[3] \cong (\Z/3)^2$. If
+$p \equiv 1 \pmod 3$, all of them are rational, so $9 \mid \#E(\F_p)$.
+\end{proposition}
+
+\begin{proof}
+The Hessian of $X^3 + Y^3 - Z^3$ is $\det \operatorname{diag}(6X, 6Y, -6Z) = -216\,XYZ$. For
+$p \ne 2, 3$ the flexes of a smooth cubic are its intersections with the Hessian. Because $O$ is a
+flex, $P$ is a flex exactly when the tangent at $P$ meets $E$ only at $P$, that is, when $3P = O$.
+For $p \equiv 1 \pmod 3$ the cube roots of unity lie in $\F_p$, so
+$(\Z/3)^2 \subseteq E(\F_p)$.
+\end{proof}
+
+\subsection{The weak case \texorpdfstring{$p \equiv 2 \pmod 3$}{p = 2 mod 3}}
+
+\begin{proposition}\label{prop:supersingular}
+Let $p \equiv 2 \pmod 3$, $p \ge 5$. Then $\#E(\F_p) = p + 1$, so $E$ is supersingular, and every
+prime $r > 2$ dividing $\#E(\F_p)$ has embedding degree $2$. Consequently the Weil or Tate pairing
+embeds a subgroup $\langle P \rangle$ of order $r$ into $\mu_r \subset \F_{p^2}^*$
+(MOV / Frey--R\"uck~\cite{MOV,FreyRuck}). The DLP in $\langle P \rangle$ becomes a finite-field DLP,
+which is subexponential (Section~\ref{sec:circle}).
+\end{proposition}
+
+\begin{proof}
+The order is given by Theorem~\ref{thm:gauss}. The trace of Frobenius is $0$, so $E$ is
+supersingular. If $r \mid p + 1$, then $p \equiv -1 \pmod r$, hence $p^2 \equiv 1 \pmod r$, while
+$p \not\equiv 1 \pmod r$ for $r > 2$.
+\end{proof}
+
+\subsection{Automorphisms, rational points and Pollard \texorpdfstring{$\rho$}{rho}}
+
+Let $p \equiv 1 \pmod 3$ and let $\omega \in \F_p$ satisfy $\omega^3 = 1 \ne \omega$. The map
+$[\omega]\colon (x, y) \mapsto (\omega x, \omega y)$, that is, $(X : Y : Z) \mapsto (\omega X : \omega Y : Z)$,
+preserves $E$ and fixes $O$. It is therefore a group automorphism of order $3$. Together with
+negation it generates $\Aut(E, O) \cong \Z/6$, as it must for $j = 0$~\cite[Ch.~III]{Silverman}:
+$E$ has complex multiplication by $\Z[\omega]$. Let $q \ne 3$ be a prime with $q \,\|\, \#E(\F_p)$.
+On the subgroup of order $q$, the map $[\omega]$ acts as multiplication by an integer $\lambda$
+with $\lambda^2 + \lambda + 1 \equiv 0 \pmod q$; the only fixed points of $[\omega]$ are the three
+points at infinity. This has two consequences:
+\begin{itemize}[nosep]
+  \item GLV~\cite{GLV}: writing $kP = k_1 P + k_2(\lambda P)$ with $|k_1|, |k_2| \approx \sqrt q$
+    speeds up scalar multiplication;
+  \item $\rho$ on classes: walking on the classes $\{\pm\omega^i P\}$ of size $6$ takes about
+    $\sqrt{\pi q/12}$ steps. This is a factor $\sqrt 6$ fewer than the plain walk, and $\sqrt 3$
+    fewer than $\rho$ with negation. This attack stays exponential.
+\end{itemize}
+
+Over $\Q$, the tangent at $(1, 0)$ is $x = 1$, which meets $E$ only there, so $3 \cdot (1, 0) = O$.
+The chord through $(1, 0)$ and $(0, 1)$ is $x + y = 1$, and it passes through $O$. Hence
+$E(\Q) \supseteq \{O, (1, 0), (0, 1)\} \cong \Z/3$. Euler's proof of Fermat's Last Theorem for
+$n = 3$ says that these are all the rational points, so $E(\Q) \cong \Z/3$ and the rank is $0$.
+
+\runin{The discrete logarithm.} In the refereed literature up to 2025 no analogue of ``lift to
+the integers and factor'' was known for elliptic curves, so for a well-chosen curve the best
+attacks were generic. Pollard's
+$\rho$~\cite{Pollard} with an $r$-adding walk~\cite{Teske} behaves like a random map on
+$\langle P \rangle$. It finds a collision after about $\sqrt{\pi q/2}$ steps, or about
+$\sqrt{\pi q/4}$ with the negation map; the latter is the figure used in the fact sheet. The
+project's \texttt{pollard\_rho} is the plain walk. The companion book runs it on Fermat cubics with
+$\#E = 9q$, for primes $q$ of $16$ to $32$ bits. The least-squares slope of $\log(\text{steps})$
+against $\log q$ is $0.49$: the work grows like $\sqrt q$, and each extra bit of $q$ costs a factor
+$\sqrt 2$.
+
+\subsection{The 2026 twist}\label{sec:twist}
+
+Everything above is the classical picture of the refereed literature up to 2025. Since October
+2026, preprints claim subexponential algorithms for the DLP on elliptic curves over prime fields.
+They are unrefereed and are not verified in this project. The sources actually read are the
+Akshima et al.\ PDF (v1.0, pp.~1--7), the abstract page of ePrint 2026/3020 (its PDF refused
+automated access) and the README of the Kaarelson repository. Everything below is \emph{their}
+claim.
+\begin{itemize}[nosep]
+  \item \emph{October 2026, the spark.} OpenAI announced an algorithm that counts the satisfying
+    assignments of $k$-CNF formulas in time $2^{O(n \log\log n/\sqrt{\log n})}$, which would refute
+    the Exponential Time Hypothesis (ETH); the manuscript is under external review. Its engine
+    solves Boolean tensor contraction on networks with $s$ edges in time $2^{O(s/\sqrt{\log s})}$.
+    Akshima et al.\ also cite an independent refutation of ETH by Claude (Anthropic) and an
+    alternative proof by Mazor and Pass.
+  \item \emph{Akshima, Bacho, Huang, Kiltz, Nishaburi, Nooripoor, Tittelbach,
+    Wiedijk}~\cite{Akshima} (Ruhr-Universit\"at Bochum; MPI-SP), v0.1 of 28 October 2026, v1.0
+    of 2 December 2026. A classical algorithm with expected time $2^{O(b/(\log b)^{1/4})}$ for
+    elliptic curves over $b$-bit prime fields (any cofactor; also Jacobians of hyperelliptic
+    curves of fixed genus): index calculus with randomly hashed factor bases, the relation search
+    encoded as a Boolean tensor network. This is $2^{o(b)}$, ``though not
+    $2^{O(b^{1-\varepsilon})}$''. There is no contradiction with the generic lower bound, because
+    the algorithm computes on point coordinates. Their \S1.4 estimates the crossover with $\rho$,
+    for one implementation, at group orders $r \approx 2^{2^{10^{15}}}$
+    ($\log_2 b \approx 10^{15}$); at the sizes used in practice ``our analysis yields no
+    improvement over [$\rho$]''.
+  \item \emph{Kaarelson}~\cite{Kaarelson} (2026; ePrint identifier ``to appear''). Per its README:
+    a Las Vegas algorithm for every elliptic curve over $\F_p$, with expected time
+    $p^{2/m + o(1)}$ for every fixed $m$ (Semaev's index calculus with a fast decomposition step).
+    It beats $\rho$ only once $\log_2 \log_2 p \gtrsim 5 \cdot 10^{11}$ (version~1),
+    $6.3 \cdot 10^{7}$ (version~2). The Lean formalization covers the decomposition step, not the
+    discrete-logarithm theorem.
+  \item \emph{Liu, Zhang, Ren}~\cite{LiuZhangRen} (Zhejiang University), IACR ePrint 2026/3020
+    (received 24 November 2026, since revised). Deterministic, worst-case time
+    $2^{O(b/\sqrt{\log\log b})} = p^{o(1)}$ and space $2^{O(b/(\log b)^{1/4})}$, for elliptic
+    curves of prime order over $\F_p$ ($p > 3$) and for $\F_p^*$. Conditional on OpenAI's
+    ``Cauchy--Hermite Boolean tensor contraction construction''.
+  \item \emph{Undisclosed attacks} (the ``or even worse'' of the project's original draft): not
+    assessable; recorded as a possibility, not a fact.
+\end{itemize}
+
+\runin{What this does to the thesis.} Asymptotically, genus $1$ joins the subexponential club
+\emph{on paper}, as the project's original draft said. The ladder becomes: $k = 1$: polynomial;
+$k = 2$: $L_p[\frac13]$ (heuristic NFS), that is $2^{O(b^{1/3} (\log b)^{2/3})}$; $k = 3$:
+$2^{O(b/(\log b)^{1/4})}$ (claimed). The ordering survives: the cubic is still by far the hardest
+of the three, and $\rho$ still wins at every practical size. For the $256$-bit fields of
+Section~\ref{sec:256}, $\log_2 b = \log_2 \log_2 p = 8$, against the crossovers
+$\log_2 b \approx 10^{15}$ and $\log_2 \log_2 p \gtrsim 6.3 \cdot 10^{7}$ that the authors
+themselves estimate. The first version of the fact sheet
+``corrected'' the original draft to ``exponential only''. That reflected the literature up to
+mid-2026 and is superseded.
+
+% ---------------------------------------------------------------------------------------------
+\section{Two 256-bit Fermat cubics}\label{sec:256}
+
+\subsection{secp256k1 and its twin}
+
+The curve secp256k1~\cite{SEC2} is $E_{\mathrm s}\colon y^2 = x^3 + 7$ over $\F_p$ with
+$p = 2^{256} - 2^{32} - 977$. Its number of points $n$ is prime, and its trace is
+$t = p + 1 - n$. Like $E \cong \{y^2 = x^3 - 432\}$, it has $j = 0$, so the two curves are
+isomorphic over $\overline{\F}_p$. Over $\F_p$ they are not.
+
+\begin{proposition}[the Fermat cubic is the twist of secp256k1]\label{prop:secp}
+Over $\F_p$ with $p = 2^{256} - 2^{32} - 977$, the Fermat cubic $E$ is the quadratic twist of
+secp256k1. In particular, $\#E(\F_p) = p + 1 + t$.
+\end{proposition}
+
+\begin{proof}
+Let $b, b' \in \F_p^*$ with $b'/b = c^3$. Substituting $x = cX$ in $y^2 = x^3 + b'$ gives
+$y^2 = c^3(X^3 + b)$, and then $y = c^2 Y$ gives $c\,Y^2 = X^3 + b$. This is the quadratic twist
+of $y^2 = x^3 + b$ by $c$. It is non-trivial exactly when $c$ is not a square, which is the case
+exactly when $c^3$ is not a square. For $b = 7$ and $b' = -432$
+(Proposition~\ref{prop:weierstrass}), the ratio $-432/7$ is a cube but not a square in $\F_p$.
+A non-trivial quadratic twist has trace $-t$, so $\#E(\F_p) = p + 1 + t$. Independently,
+Theorem~\ref{thm:gauss} gives $\#E(\F_p) = p + 1 + A$, and indeed $A = t$.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{3.3cm} L{11.6cm}@{}}
+\toprule
+$p$ & $2^{256} - 2^{32} - 977 = \bignum{115792089237316195423570985008687907853269984665640564039457584007908834671663}$ \\
+$n = \#E_{\mathrm s}(\F_p)$, prime & \bignum{115792089237316195423570985008687907852837564279074904382605163141518161494337} \\
+$t = p + 1 - n = A$ & \bignum{432420386565659656852420866390673177327} \\
+$\#E(\F_p) = p + 1 + t$ & \bignum{115792089237316195423570985008687907853702405052206223696310004874299507848991} \\
+ & $= 3^2 \cdot 13^2 \cdot 3319 \cdot 22639 \cdot q_{220}$, with $q_{220}$ a $220$-bit prime \\
+\bottomrule
+\end{tabular}
+\caption{secp256k1 and the Fermat cubic over the same field (\texttt{facts.json}).}
+\label{tab:secp}
+\end{table}
+
+\begin{remark}[twist security]\label{rem:twist}
+The twin's order has the small factors $3^2 \cdot 13^2 \cdot 3319 \cdot 22639$, and its largest
+prime factor $q_{220}$ has $220$ bits. Pollard $\rho$ on that subgroup costs about
+$\sqrt{\pi q_{220}/4} \approx 2^{109.5}$ operations, computed in the companion book. For
+secp256k1 itself the figure is about $2^{128}$. An implementation that does not validate its
+inputs computes on the twist, and Pohlig--Hellman on the small factors then leaks information
+about the secret. An example is an $x$-only ladder that is fed an $x$-coordinate not on
+secp256k1. Over this field the twist is the Fermat cubic. SafeCurves~\cite{SafeCurves} calls the
+corresponding requirement \emph{twist security}.
+\end{remark}
+
+\subsection{Fermat-255, a toy named curve}
+
+\begin{definition}\label{def:f255}
+\emph{Fermat-255} is the Fermat cubic over $\F_p$ with $p = 2^{255} + 1625$. This is the smallest
+prime above $2^{255}$ with $p \equiv 1 \pmod 3$ and $\#E(\F_p)/9$ prime.
+\end{definition}
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{3.3cm} L{11.6cm}@{}}
+\toprule
+$p$ & $2^{255} + 1625 = \bignum{57896044618658097711785492504343953926634992332820282019728792003956564821593}$ \\
+$A$ (Gauss) & $-\bignum{405841478616665963260866640447260934325}$ \\
+$\#E(\F_p) = 9q$ & \bignum{57896044618658097711785492504343953926229150854203616056467925363509303887269} \\
+$q$, prime, $252$ bits & \bignum{6432893846517566412420610278260439325136572317133735117385325040389922654141} \\
+$\omega$, $\omega^3 = 1 \ne \omega$ & \bignum{1673917236251626185366247672769801650407884225394524019054444554168556874694} \\
+\bottomrule
+\end{tabular}
+\caption{Fermat-255 (\texttt{facts.json}).}
+\label{tab:f255}
+\end{table}
+
+The data are in Table~\ref{tab:f255}. Fermat-255 is not anomalous ($\#E \ne p$), and the
+embedding degree of $q$ exceeds $1000$, so neither special attack of Section~\ref{sec:intro}
+applies. Pollard $\rho$ with the negation map costs $\sqrt{\pi q/4} \approx 2^{125.7}$ group
+operations, about $2^{126}$, and GLV is available through $\omega$.
+
+Fermat-255 is a verified \emph{toy}, not a curve for production. Its cofactor is $9$. Its
+quadratic twist has order $7 \cdot 13 \cdot 103 \cdot 229 \cdot c$, where $c$ is a composite
+$234$-bit number, so twist security is not established; this matters for $x$-only arithmetic.
+The PARI/GP script \texttt{scripts/verify\_pari.gp} checks this and the other Fermat-255 claims
+independently of the project's Python code. Nothing is claimed about side channels.
+
+% ---------------------------------------------------------------------------------------------
+\section{\texorpdfstring{$k \ge 4$}{k >= 4}: no group on the curve, the Jacobian takes over}\label{sec:kge4}
+
+\subsection{B\'ezout: \texorpdfstring{$k - 2$}{k - 2} candidates for the third point}
+
+A line meets a plane curve of degree $k$ in $k$ points of $\PP^2(\overline{\F}_p)$, counted with
+multiplicity. If two of them, $P$ and $Q$, are given, then $k - 2$ remain. For the cubic exactly
+one remains, which makes $(P, Q) \mapsto R$ a well-defined operation. That point is automatically
+defined over $\F_p$, because Frobenius must fix it. For $k \ge 4$ the leftover points form a set
+that Frobenius may permute, and there is no canonical choice. For example, over $\F_{13}$ the line
+$x = 0$ meets $x^4 + y^4 = 1$ in the four rational points $(0, 1)$, $(0, 5)$, $(0, 8)$ and
+$(0, 12)$. For $P = (0, 1)$ and $Q = (0, 5)$ there are two equally good candidates.
+
+Over $\R$ the extra points are often complex, so the pictures in Figure~\ref{fig:real} hide the
+problem. The squircle $x^4 + y^4 = 1$ bounds a convex region, so a real line meets it in at most
+$2$ points. For the quintic, consider a line $y = mx + c$. The function
+$g(x) = x^5 + (mx + c)^5 - 1$ has $g'(x) = 5\bigl(x^4 + m(mx + c)^4\bigr)$, which has at most two
+real zeros, so by Rolle $g$ has at most $3$ real roots. A vertical line meets the quintic once.
+
+\subsection{No group law, finitely many automorphisms}
+
+By Theorem~\ref{thm:genus}, no construction at all, not only the chord rule, makes $C_k$ or an open
+part of it into an algebraic group when $k \ge 4$. The automorphism argument is concrete for
+Fermat curves. Over $\C$, $\Aut(C_k) = (\Z/k)^2 \rtimes S_3$ for $k \ge 4$. It is generated by
+scaling $X$ and $Y$ by $k$-th roots of unity and by permuting the coordinates of
+$X^k + Y^k + W^k = 0$, where $W = \eta Z$ and $\eta^k = -1$. Its order $6k^2$ is finite and
+respects Hurwitz's bound:
+\[
+  \begin{array}{@{}lccc@{}}
+  \toprule
+  k & 4 & 5 & 6 \\
+  \midrule
+  g(C_k) & 3 & 6 & 10 \\
+  |\Aut(C_k)| = 6k^2 & 96 & 150 & 216 \\
+  84(g - 1) & 168 & 420 & 756 \\
+  \bottomrule
+  \end{array}
+\]
+In characteristic $p$ the Hurwitz bound itself can fail. For instance, $x^{q+1} + y^{q+1} = 1$
+over $\F_{q^2}$ is the Hermitian curve, whose automorphism group is $\PGU(3, q)$. The group is
+still finite, and finiteness is all that Theorem~\ref{thm:genus} needs.
+
+\subsection{The Jacobian and the Kani--Rosen splitting}
+
+Every curve $C$ has a group attached to it even when $C$ itself is not one: the Jacobian
+$J(C) = \Pic^0(C)$, the group of divisor classes of degree $0$. It is an abelian variety of
+dimension $g$. For an elliptic curve, $P \mapsto [P - O]$ identifies $E$ with $J(E)$, and the
+chord rule is the relation $P + Q + R \sim 3O$. In genus $g \ge 2$ one adds divisor classes
+instead of points, so the ambiguity of B\'ezout never arises. The price is a group of dimension
+$g$, with about $p^g$ elements over $\F_p$. For the Fermat quartic, this group splits.
+
+\begin{theorem}[Kani--Rosen~\cite{KaniRosen}]\label{thm:kanirosen}
+Let a group $G = \{1, \sigma_1, \sigma_2, \sigma_3\} \cong (\Z/2)^2$ act on a smooth projective
+curve $C$ over a field of characteristic $\ne 2$. Then
+\[
+  J(C) \times J(C/G)^2 \sim J(C/\langle\sigma_1\rangle) \times J(C/\langle\sigma_2\rangle) \times J(C/\langle\sigma_3\rangle),
+\]
+where $\sim$ denotes isogeny.
+\end{theorem}
+
+This is a special case of the general Kani--Rosen theorem for a group partitioned into subgroups
+that meet trivially.
+
+\begin{corollary}[the Fermat quartic splits]\label{cor:quartic}
+Let $p$ be odd. Let $G = \{(\pm x, \pm y)\}$ act on $C_4$, with $\sigma_1(x, y) = (x, -y)$,
+$\sigma_2(x, y) = (-x, y)$ and $\sigma_3 = \sigma_1\sigma_2$. Then
+\[
+  J(C_4) \sim E_1 \times E_1 \times E_3, \qquad E_1\colon w^2 = 1 - x^4, \qquad E_3\colon w^2 = 2m - 2m^3,
+\]
+and both curves have $j = 1728$. Consequently $\#C_4(\F_p) = p + 1 - (2a_1 + a_3)$, where
+$a_i = p + 1 - \#E_i(\F_p)$.
+\end{corollary}
+
+\begin{proof}[Proof sketch]
+The quotient $C_4/G$ is the conic $u^2 + v^2 = 1$, with $u = x^2$ and $v = y^2$, so it has genus
+$0$ and $J(C_4/G) = 0$. The maps $(x, y) \mapsto (x, y^2)$ and $(x, y) \mapsto (y, x^2)$ have
+degree $2$ and are invariant under $\sigma_1$ and $\sigma_2$ respectively, so they identify
+$C_4/\langle\sigma_1\rangle$ and $C_4/\langle\sigma_2\rangle$ with $E_1$. For $\sigma_3$, put
+$m = y^2/(1 + x^2)$ and $w = xy(1 + m^2)$. On $C_4$ one has $m^2 = (1 - x^2)/(1 + x^2)$, hence
+$1 + m^2 = 2/(1 + x^2)$, and
+\[
+  w^2 = \frac{4x^2y^2}{(1 + x^2)^2} = 4m \cdot \frac{x^2}{1 + x^2} = 2m(1 - m^2).
+\]
+These functions generate the field fixed by $\sigma_3$. Theorem~\ref{thm:kanirosen} gives the
+isogeny. Isogenous abelian varieties over $\F_p$ have the same characteristic polynomial of
+Frobenius, which gives the point count.
+\end{proof}
+
+The point-count identity is checked for every prime $5 \le p \le 397$ in the fact sheet, and for
+all $166$ primes $5 \le p < 1000$ in the companion book. Through the isogeny, the discrete
+logarithm in $J(C_4)(\F_p)$, a group of about $p^3$ elements, reduces to discrete logarithms on
+$E_1$ and $E_3$, groups of about $p$ elements. The first curve after the elliptic one hands its
+cryptography back to elliptic curves.
+
+\subsection{Index calculus in higher genus}
+
+Splitting is special to very symmetric curves, but a second effect is general. Jacobians of
+curves of higher genus admit index calculus, with divisors decomposed into sums of points that
+play the role of the factor base. For a non-hyperelliptic curve of genus $3$ (a plane quartic)
+over $\F_q$, the algorithm of Diem and Thom\'e~\cite{DiemThome} computes discrete logarithms in
+time $\tilde O(q)$. Pollard $\rho$ in a Jacobian of about $q^3$ elements needs about $q^{3/2}$
+operations. For $q$ of $85$ bits, the Jacobian has about $2^{255}$ elements; $\rho$ needs about
+$2^{127.5}$ operations, and index calculus about $2^{85}$, ignoring constants and logarithmic
+factors. Small-genus hyperelliptic Jacobians are attacked in the same spirit with the double
+large prime variation~\cite{GTTD}. So genus $3$ is not better than genus $1$: generically it is
+worse. Over $\Q$, Faltings's theorem gives only finitely many rational points for $g \ge 2$.
+For the Fermat curves, Wiles's theorem says that the only rational points are the trivial ones.
+
+% ---------------------------------------------------------------------------------------------
+\section{Attack costs and security levels}\label{sec:costs}
+
+Let $b$ be the number of bits of $p$. The file \texttt{facts.json} evaluates three indicative
+formulas, without $o(1)$ terms or constant factors:
+\[
+  \underbrace{2\log_2 b}_{k = 1:\ \text{Euclid}}, \qquad
+  \underbrace{\frac{1.923\,(b\ln 2)^{1/3}\bigl(\ln(b\ln 2)\bigr)^{2/3}}{\ln 2}}_{k = 2:\ \text{NFS, split case}}, \qquad
+  \underbrace{\tfrac12\log_2(\pi q/4),\ q \approx 2^b/9}_{k = 3:\ \rho\ \text{with negation}} .
+\]
+Units are mixed and indicative: bit operations for Euclid, bit operations for the NFS model, and
+group operations for $\rho$. The formulas show the \emph{shape} of each attack, not its price
+(Table~\ref{tab:costs} and Figure~\ref{fig:costs}). The 2026 ECDLP preprints of
+Section~\ref{sec:twist} are in neither: their bounds carry unknown constants, and their crossover
+with $\rho$ lies far beyond these sizes.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}r *{8}{r}@{}}
+\toprule
+bits of $p$ & 64 & 128 & 256 & 512 & 1024 & 2048 & 3072 & 4096 \\
+\midrule
+$k = 1$: Euclid & 12.0 & 14.0 & 16.0 & 18.0 & 20.0 & 22.0 & 23.2 & 24.0 \\
+$k = 2$: NFS, split case & 23.9 & 33.7 & 46.7 & 63.9 & 86.8 & 116.9 & 138.7 & 156.5 \\
+$k = 3$: $\rho$ with negation & 30.2 & 62.2 & 126.2 & 254.2 & 510.2 & 1022.2 & 1534.2 & 2046.2 \\
+\bottomrule
+\end{tabular}
+\caption{$\log_2$ of the indicative attack cost, from \texttt{facts.json} (mixed units; $\rho$ on
+$q \approx p/9$).}
+\label{tab:costs}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth, height=6.0cm,
+  xmode=log, log basis x=2,
+  xmin=64, xmax=4096, ymin=0, ymax=260,
+  xtick={64,128,256,512,1024,2048,4096},
+  xticklabels={64,128,256,512,1024,2048,4096},
+  ytick={0,32,64,96,128,160,192,224,256},
+  xlabel={bits of $p$ (logarithmic scale)},
+  ylabel={$\log_2$ of the attack cost},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  grid=major, grid style={black!8},
+  axis line style={black!45},
+  legend pos=north east,
+  legend style={font=\footnotesize, draw=none, fill=white},
+  legend cell align=left,
+  clip=true,
+]
+  \addplot[black!45, dashed, line width=0.6pt, forget plot] coordinates {(64,128) (4096,128)};
+  \addplot[cblue, line width=1pt, domain=6:12, samples=25, variable=\t] ({2^\t}, {2*\t});
+  \addlegendentry{$k = 1$: Euclid}
+  \addplot[corange, line width=1pt, domain=6:12, samples=61, variable=\t]
+    ({2^\t}, {1.923*(2^\t*ln(2))^(1/3)*(ln(2^\t*ln(2)))^(2/3)/ln(2)});
+  \addlegendentry{$k = 2$: NFS, split case}
+  \addplot[cgreen, line width=1pt, domain=6:9.04, samples=61, variable=\t]
+    ({2^\t}, {2^\t/2 - 0.5*ln(9)/ln(2) + 0.5*ln(pi/4)/ln(2)});
+  \addlegendentry{$k = 3$: $\rho$ with negation}
+  \addplot[cblue, only marks, mark=*, mark size=1.5pt, forget plot] coordinates
+    {(64,12.0) (128,14.0) (256,16.0) (512,18.0) (1024,20.0) (2048,22.0) (3072,23.2) (4096,24.0)};
+  \addplot[corange, only marks, mark=*, mark size=1.5pt, forget plot] coordinates
+    {(64,23.9) (128,33.7) (256,46.7) (512,63.9) (1024,86.8) (2048,116.9) (3072,138.7) (4096,156.5)};
+  \addplot[cgreen, only marks, mark=*, mark size=1.5pt, forget plot] coordinates
+    {(64,30.2) (128,62.2) (256,126.2) (512,254.2)};
+  \addplot[black, only marks, mark=o, mark size=3pt, line width=0.8pt, forget plot] coordinates
+    {(256,128) (3072,128)};
+  \node[font=\footnotesize, anchor=south east] at (axis cs:250,131) {256-bit EC};
+  \draw[black!50, line width=0.4pt] (axis cs:3072,122) -- (axis cs:3072,101);
+  \node[font=\footnotesize, anchor=north east, inner sep=2pt] at (axis cs:4000,101) {3072-bit field};
+  \node[font=\footnotesize, anchor=north west, black!60] at (axis cs:64,126) {128-bit level};
+\end{axis}
+\end{tikzpicture}
+\caption{The formulas of Section~\ref{sec:costs} (curves) and the rows of \texttt{facts.json}
+(markers). The dashed line is the 128-bit level. The hollow circles mark the NIST pairing of
+128-bit security with a 256-bit elliptic curve and with a 3072-bit finite field. The $\rho$ curve
+leaves the plot near $520$ bits, and it reaches $2046$ at $4096$ bits. The bounds claimed in 2026
+(Section~\ref{sec:twist}) are not plotted.}
+\label{fig:costs}
+\end{figure}
+
+NIST SP 800-57~\cite{NIST} pairs 128-bit security with a $3072$-bit finite field and a $256$-bit
+elliptic curve. In the family this reads as follows: the circle needs a $3072$-bit prime in the
+split case, the cubic a $256$-bit one, and the line cannot be made secure at any size. Without its
+$o(1)$ term the NFS model reaches $2^{128}$ near $2538$ bits, not NIST's $3072$, as computed in the
+companion book. This is a reminder that the formulas are only indicative, and that parameters should be
+taken from calibrated tables such as NIST's. Table~\ref{tab:special} collects the attacks that
+matter for the one family member worth using, the cubic.
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{3.3cm} L{2.9cm} L{3.4cm} L{4.9cm}@{}}
+\toprule
+attack & applies when & cost & Fermat cubic \\
+\midrule
+Pollard $\rho$~\cite{Pollard,Teske} & always & $\approx \sqrt{\pi q/4}$ with negation; exponential
+  & baseline; the automorphisms of order $6$ give $\approx \sqrt{\pi q/12}$ \\
+MOV / Frey--R\"uck~\cite{MOV,FreyRuck} & small embedding degree & subexponential in $\F_{p^k}^*$
+  & $p \equiv 2 \pmod 3$: supersingular, embedding degree $2$, broken \\
+Smart~\cite{SmartAnomalous}, Semaev, Satoh--Araki & anomalous, $\#E = p$ & polynomial
+  & never: $\#E = p + 1$ or $9 \mid \#E$ \\
+Pohlig--Hellman & $\#E$ has no large prime factor & that of the largest prime factor
+  & require $\#E = 9q$ with $q$ prime \\
+invalid point, twist~\cite{SafeCurves} & inputs not validated & that of the twist's factors
+  & the twist of secp256k1 is a Fermat cubic \\
+GLV~\cite{GLV} (not an attack) & endomorphism $[\omega]$ & faster scalar multiplication
+  & every $p \equiv 1 \pmod 3$ \\
+2026 preprints~\cite{Akshima,Kaarelson,LiuZhangRen}, unrefereed & claimed: curves over $\F_p$
+  & claimed subexponential & no gain at practical sizes, by the authors' own estimates \\
+\bottomrule
+\end{tabular}
+\caption{Attacks on elliptic curves, and where the Fermat cubic stands. All rows but the last
+are from the refereed literature up to 2025.}
+\label{tab:special}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------
+\section{Conclusion}\label{sec:conclusion}
+
+In the refereed literature up to 2025, the cost of the best known attack jumps from polynomial
+($k = 1$) to subexponential ($k = 2$) to exponential ($k = 3$), exactly as the genus goes from $0$
+to $1$. If the unrefereed 2026 preprints hold, the last step is subexponential on paper, but the
+ordering survives and $\rho$ still wins at every practical size. After $k = 3$ there is no group on
+the curve left to improve on. For $k \ge 4$ the Jacobian either splits into elliptic curves, as it
+does for $k = 4$, or falls to index calculus faster than to $\rho$. Within the Fermat family, as in
+practice, elliptic curves are inevitable. Using them safely still requires:
+\begin{itemize}[nosep]
+  \item $p \equiv 1 \pmod 3$, to avoid the supersingular case;
+  \item a large prime factor of $\#E$;
+  \item input validation, because of the twist.
+\end{itemize}
+
+\runin{Reproducibility.} The facts are in \texttt{FACTS.md} and \texttt{facts/facts.json}. The
+code is the package \texttt{src/fermatgroups}, with the tests \texttt{tests/test\_groups.py}. The
+companion Jupyter Book is in \texttt{book/}. Repository:
+\url{https://github.com/nasqret/fermat-curves-groups} (private).
+
+% ---------------------------------------------------------------------------------------------
+\begin{thebibliography}{99}
+\footnotesize\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+
+\bibitem{Akshima}
+Akshima, R.~Bacho, Y.-H.~Huang, E.~Kiltz, A.~Nishaburi, S.~Nooripoor, N.~Tittelbach and
+E.~Wiedijk,
+\emph{A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm},
+preprint v1.0, 2 December 2026 (v0.1, 28 October 2026), unrefereed,
+\url{https://github.com/bochum-crypto/subexponential-ecdl}.
+
+\bibitem{SafeCurves}
+D.~J. Bernstein and T.~Lange,
+\emph{SafeCurves: choosing safe curves for elliptic-curve cryptography},
+\url{https://safecurves.cr.yp.to} (twist security).
+
+\bibitem{SEC2}
+Certicom Research,
+\emph{SEC 2: Recommended Elliptic Curve Domain Parameters}, version 2.0, 2010.
+
+\bibitem{DiemThome}
+C.~Diem and E.~Thom\'e,
+Index calculus in class groups of non-hyperelliptic curves of genus three,
+\emph{J. Cryptology} 21 (2008), 593--611.
+
+\bibitem{FreyRuck}
+G.~Frey and H.-G.~R\"uck,
+A remark concerning $m$-divisibility and the discrete logarithm in the divisor class group of curves,
+\emph{Math. Comp.} 62 (1994).
+
+\bibitem{GLV}
+R.~Gallant, R.~Lambert and S.~Vanstone,
+Faster point multiplication on elliptic curves with efficient endomorphisms,
+in \emph{Advances in Cryptology -- CRYPTO 2001}, Springer, 2001.
+
+\bibitem{GTTD}
+P.~Gaudry, E.~Thom\'e, N.~Th\'eriault and C.~Diem,
+A double large prime variation for small genus hyperelliptic index calculus,
+\emph{Math. Comp.} 76 (2007).
+
+\bibitem{Gordon}
+D.~M. Gordon,
+Discrete logarithms in $\mathrm{GF}(p)$ using the number field sieve,
+\emph{SIAM J. Discrete Math.} 6 (1993), 124--138.
+
+\bibitem{IrelandRosen}
+K.~Ireland and M.~Rosen,
+\emph{A Classical Introduction to Modern Number Theory}, 2nd ed.,
+Graduate Texts in Mathematics 84, Springer, 1990; Chapter~8.
+
+\bibitem{JoyeQuisquater}
+M.~Joye and J.-J.~Quisquater,
+Hessian elliptic curves and side-channel attacks,
+in \emph{Cryptographic Hardware and Embedded Systems -- CHES 2001}, Springer, 2001.
+
+\bibitem{Kaarelson}
+K.~Kaarelson,
+\emph{A Fast Algorithm for Elliptic-Curve Discrete Logarithms}, preprint, 2026, unrefereed,
+\url{https://github.com/kaarelkaarelson/fast-ecdlp} (read via the fork
+\url{https://github.com/Slait/fast-ecdlp}).
+
+\bibitem{KaniRosen}
+E.~Kani and M.~Rosen,
+Idempotent relations and factors of Jacobians,
+\emph{Math. Ann.} 284 (1989), 307--327.
+
+\bibitem{LiuZhangRen}
+S.~Liu, B.~Zhang and K.~Ren,
+\emph{A Deterministic Subexponential-time Algorithm for the Discrete Logarithm Problem},
+IACR ePrint 2026/3020, unrefereed, \url{https://eprint.iacr.org/2026/3020}.
+
+\bibitem{MOV}
+A.~Menezes, T.~Okamoto and S.~Vanstone,
+Reducing elliptic curve logarithms to logarithms in a finite field,
+\emph{IEEE Trans. Inform. Theory} 39 (1993).
+
+\bibitem{NIST}
+National Institute of Standards and Technology,
+\emph{Recommendation for Key Management, Part 1: General},
+Special Publication 800-57 Part 1, Revision 5, 2020.
+
+\bibitem{Pollard}
+J.~M. Pollard,
+Monte Carlo methods for index computation (mod $p$),
+\emph{Math. Comp.} 32 (1978), 918--924.
+
+\bibitem{Schirokauer}
+O.~Schirokauer,
+Discrete logarithms and local units,
+\emph{Phil. Trans. R. Soc. Lond. A} 345 (1993), 409--423.
+
+\bibitem{Silverman}
+J.~H. Silverman,
+\emph{The Arithmetic of Elliptic Curves}, 2nd ed.,
+Graduate Texts in Mathematics 106, Springer, 2009.
+
+\bibitem{SmartAnomalous}
+N.~P. Smart,
+The discrete logarithm problem on elliptic curves of trace one,
+\emph{J. Cryptology} 12 (1999).
+
+\bibitem{SmartHessian}
+N.~P. Smart,
+The Hessian form of an elliptic curve,
+in \emph{Cryptographic Hardware and Embedded Systems -- CHES 2001}, Springer, 2001.
+
+\bibitem{Teske}
+E.~Teske,
+Speeding up Pollard's rho method for computing discrete logarithms,
+in \emph{Algorithmic Number Theory (ANTS-III)}, Lecture Notes in Computer Science 1423,
+Springer, 1998.
+
+\bibitem{Weil}
+A.~Weil,
+Numbers of solutions of equations in finite fields,
+\emph{Bull. Amer. Math. Soc.} 55 (1949), 497--508.
+
+\end{thebibliography}
+
+\end{document}

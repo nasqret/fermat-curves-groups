@@ -143,7 +143,7 @@ Note: in facts.json, `orders_small_p[5].k5_projective` is null: for p = k = 5 th
 
 ## Attack cost table (log₂ of operations, indicative, no o(1) terms) — from facts.json
 
-Units are mixed and indicative: word operations for Euclid, bit operations for the NFS model, group operations for ρ.
+Units are mixed and indicative: bit operations for Euclid, bit operations for the NFS model, group operations for ρ.
 Without its o(1) term the NFS model reaches 2^128 near 2538 bits, not NIST's 3072. The 2026 ECDLP preprints are not in
 this table: their bounds carry unknown constants, and their crossover with ρ lies far beyond these sizes.
 

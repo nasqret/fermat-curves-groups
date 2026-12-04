@@ -1,0 +1,663 @@
+{
+	"nodes": [
+		{
+			"id": "grp-k1",
+			"type": "group",
+			"x": -20,
+			"y": -70,
+			"width": 460,
+			"height": 1150,
+			"label": "k = 1",
+			"color": "#1240e0"
+		},
+		{
+			"id": "grp-k2",
+			"type": "group",
+			"x": 500,
+			"y": -70,
+			"width": 460,
+			"height": 1150,
+			"label": "k = 2",
+			"color": "#1240e0"
+		},
+		{
+			"id": "grp-k3",
+			"type": "group",
+			"x": 1020,
+			"y": -70,
+			"width": 460,
+			"height": 1150,
+			"label": "k = 3",
+			"color": "#ee3510"
+		},
+		{
+			"id": "grp-k4",
+			"type": "group",
+			"x": 1540,
+			"y": -70,
+			"width": 460,
+			"height": 1150,
+			"label": "k = 4",
+			"color": "#686c77"
+		},
+		{
+			"id": "grp-k5",
+			"type": "group",
+			"x": 2060,
+			"y": -70,
+			"width": 460,
+			"height": 1150,
+			"label": "k = 5",
+			"color": "#686c77"
+		},
+		{
+			"id": "curve-k1",
+			"type": "file",
+			"file": "curves/k=1 Line.md",
+			"x": 0,
+			"y": 0,
+			"width": 420,
+			"height": 380,
+			"color": "#1240e0"
+		},
+		{
+			"id": "g-k1",
+			"type": "text",
+			"text": "**Genus** $g = 0$",
+			"x": 0,
+			"y": 420,
+			"width": 420,
+			"height": 70
+		},
+		{
+			"id": "group-k1",
+			"type": "text",
+			"text": "**Group.** $\\mathbb{G}_a$: $(t, 1-t)$ add by adding $t$; order $p$",
+			"x": 0,
+			"y": 530,
+			"width": 420,
+			"height": 130
+		},
+		{
+			"id": "attack-k1",
+			"type": "text",
+			"text": "**Best attack.** [[Extended Euclid attack]]: $n = t_Q\\,t_P^{-1} \\bmod p$, $O(\\log^2 p)$",
+			"x": 0,
+			"y": 700,
+			"width": 420,
+			"height": 190
+		},
+		{
+			"id": "verdict-k1",
+			"type": "text",
+			"text": "**Broken.** 16 bits of work at 256-bit $p$.",
+			"x": 0,
+			"y": 910,
+			"width": 420,
+			"height": 150,
+			"color": "#1240e0"
+		},
+		{
+			"id": "curve-k2",
+			"type": "file",
+			"file": "curves/k=2 Circle.md",
+			"x": 520,
+			"y": 0,
+			"width": 420,
+			"height": 380,
+			"color": "#1240e0"
+		},
+		{
+			"id": "g-k2",
+			"type": "text",
+			"text": "**Genus** $g = 0$",
+			"x": 520,
+			"y": 420,
+			"width": 420,
+			"height": 70
+		},
+		{
+			"id": "group-k2",
+			"type": "text",
+			"text": "**Group.** [[Torus]]: $x + iy \\in \\mathbb{F}_p^{*}$ ($p \\equiv 1 \\bmod 4$) or norm-one subgroup of $\\mathbb{F}_{p^2}^{*}$; order $p \\mp 1$",
+			"x": 520,
+			"y": 530,
+			"width": 420,
+			"height": 130
+		},
+		{
+			"id": "attack-k2",
+			"type": "text",
+			"text": "**Best attack.** [[Index calculus and NFS]]: $L_p[1/3, (64/9)^{1/3}]$ (split), $L_{p^2}[1/3]$ (non-split)",
+			"x": 520,
+			"y": 700,
+			"width": 420,
+			"height": 190
+		},
+		{
+			"id": "verdict-k2",
+			"type": "text",
+			"text": "**Subexponential.** 46.7 bits at 256-bit $p$; needs 3072-bit $p$ for 128-bit security.",
+			"x": 520,
+			"y": 910,
+			"width": 420,
+			"height": 150,
+			"color": "#1240e0"
+		},
+		{
+			"id": "curve-k3",
+			"type": "file",
+			"file": "curves/k=3 Fermat cubic.md",
+			"x": 1040,
+			"y": 0,
+			"width": 420,
+			"height": 380,
+			"color": "#ee3510"
+		},
+		{
+			"id": "g-k3",
+			"type": "text",
+			"text": "**Genus** $g = 1$",
+			"x": 1040,
+			"y": 420,
+			"width": 420,
+			"height": 70
+		},
+		{
+			"id": "group-k3",
+			"type": "text",
+			"text": "**Group.** Elliptic curve $y^2 = x^3 - 432$, $j = 0$; $O = (1:-1:0)$; $9 \\mid \\#E$ for $p \\equiv 1 \\bmod 3$",
+			"x": 1040,
+			"y": 530,
+			"width": 420,
+			"height": 130
+		},
+		{
+			"id": "attack-k3",
+			"type": "text",
+			"text": "**Best attack.** Classical (refereed, up to 2025): [[Pollard rho]], $\\sqrt{\\pi n/2}$ plain, $\\sqrt{\\pi n/4}$ with negation; [[MOV and Frey-Rueck]] if $p \\equiv 2 \\bmod 3$. Claimed in 2026 (unrefereed): $2^{O(b/(\\log b)^{1/4})}$, [[The 2026 twist]]",
+			"x": 1040,
+			"y": 700,
+			"width": 420,
+			"height": 190
+		},
+		{
+			"id": "verdict-k3",
+			"type": "text",
+			"text": "**Exponential at every practical size** (126 bits at 256-bit $p$); subexponential only on paper (2026 claims). Use $p \\equiv 1 \\pmod 3$: [[Fermat-255]].",
+			"x": 1040,
+			"y": 910,
+			"width": 420,
+			"height": 150,
+			"color": "#ee3510"
+		},
+		{
+			"id": "curve-k4",
+			"type": "file",
+			"file": "curves/k=4 Fermat quartic.md",
+			"x": 1560,
+			"y": 0,
+			"width": 420,
+			"height": 380,
+			"color": "#686c77"
+		},
+		{
+			"id": "g-k4",
+			"type": "text",
+			"text": "**Genus** $g = 3$",
+			"x": 1560,
+			"y": 420,
+			"width": 420,
+			"height": 70
+		},
+		{
+			"id": "group-k4",
+			"type": "text",
+			"text": "**Group.** **No group on the curve** (2 Bézout candidates). [[Jacobian]] $J(C_4) \\sim E_1 \\times E_1 \\times E_3$",
+			"x": 1560,
+			"y": 530,
+			"width": 420,
+			"height": 130
+		},
+		{
+			"id": "attack-k4",
+			"type": "text",
+			"text": "**Best attack.** DLP in $J$ reduces to the $E_i$; generic genus 3: $\\tilde O(q)$ ([[Index calculus in higher genus]])",
+			"x": 1560,
+			"y": 700,
+			"width": 420,
+			"height": 190
+		},
+		{
+			"id": "verdict-k4",
+			"type": "text",
+			"text": "**No group law**; the Jacobian falls back to elliptic curves ([[Kani-Rosen splitting of the Fermat quartic]]).",
+			"x": 1560,
+			"y": 910,
+			"width": 420,
+			"height": 150,
+			"color": "#686c77"
+		},
+		{
+			"id": "curve-k5",
+			"type": "file",
+			"file": "curves/k=5 Fermat quintic.md",
+			"x": 2080,
+			"y": 0,
+			"width": 420,
+			"height": 380,
+			"color": "#686c77"
+		},
+		{
+			"id": "g-k5",
+			"type": "text",
+			"text": "**Genus** $g = 6$",
+			"x": 2080,
+			"y": 420,
+			"width": 420,
+			"height": 70
+		},
+		{
+			"id": "group-k5",
+			"type": "text",
+			"text": "**Group.** **No group on the curve** (3 Bézout candidates); $\\lvert\\mathrm{Aut}\\rvert = 150 \\le 420$",
+			"x": 2080,
+			"y": 530,
+			"width": 420,
+			"height": 130
+		},
+		{
+			"id": "attack-k5",
+			"type": "text",
+			"text": "**Best attack.** Not analysed in this repo; $J(C_5)$ has dimension 6 ([[Open questions]])",
+			"x": 2080,
+			"y": 700,
+			"width": 420,
+			"height": 190
+		},
+		{
+			"id": "verdict-k5",
+			"type": "text",
+			"text": "**No group law** ([[Genus criterion for group laws]]).",
+			"x": 2080,
+			"y": 910,
+			"width": 420,
+			"height": 150,
+			"color": "#686c77"
+		},
+		{
+			"id": "title",
+			"type": "text",
+			"x": 0,
+			"y": -330,
+			"width": 2500,
+			"height": 220,
+			"text": "# The Fermat family $x^k + y^k = 1$: the genus ladder\n$g = (k-1)(k-2)/2$. A curve carries an algebraic group law only if $g \\le 1 \\iff k \\le 3$. Elliptic curves are the **last** curves in the family that are groups and the **first** where, until 2026, no subexponential DLP was known; 2026 preprints claim one, on paper (yellow group below). Hub: [[00 Map of Content]] · family: [[Fermat family]] · numbers: [[Attack cost table]] · animation: [[Infographic]]"
+		},
+		{
+			"id": "hinge",
+			"type": "file",
+			"file": "theorems/Genus criterion for group laws.md",
+			"x": 1250,
+			"y": 1150,
+			"width": 730,
+			"height": 300,
+			"color": "6"
+		},
+		{
+			"id": "grp-2026",
+			"type": "group",
+			"x": -20,
+			"y": 1150,
+			"width": 1240,
+			"height": 700,
+			"label": "2026: claims, unrefereed (as of 4 December 2026)",
+			"color": "3"
+		},
+		{
+			"id": "twist-file",
+			"type": "file",
+			"file": "concepts/The 2026 twist.md",
+			"x": 0,
+			"y": 1190,
+			"width": 580,
+			"height": 330
+		},
+		{
+			"id": "twist-text",
+			"type": "text",
+			"x": 620,
+			"y": 1190,
+			"width": 580,
+			"height": 330,
+			"text": "**Claims, not results** (unrefereed preprints, not verified in this repo):\n- [[Akshima et al 2026]]: expected $2^{O(b/(\\log b)^{1/4})}$, any cofactor\n- [[Kaarelson 2026]]: $p^{2/m+o(1)}$ for every fixed $m$\n- [[Liu Zhang Ren 2026]]: deterministic $2^{O(b/\\sqrt{\\log\\log b})}$, prime order, conditional\n\nBy the authors' own estimates ρ still wins at every practical size (crossover near group orders $2^{2^{10^{15}}}$)."
+		},
+		{
+			"id": "eth",
+			"type": "file",
+			"file": "concepts/Exponential Time Hypothesis.md",
+			"x": 0,
+			"y": 1570,
+			"width": 224,
+			"height": 240
+		},
+		{
+			"id": "btc",
+			"type": "file",
+			"file": "concepts/Boolean tensor contraction.md",
+			"x": 244,
+			"y": 1570,
+			"width": 224,
+			"height": 240
+		},
+		{
+			"id": "akshima",
+			"type": "file",
+			"file": "refs/Akshima et al 2026.md",
+			"x": 488,
+			"y": 1570,
+			"width": 224,
+			"height": 240
+		},
+		{
+			"id": "kaarelson",
+			"type": "file",
+			"file": "refs/Kaarelson 2026.md",
+			"x": 732,
+			"y": 1570,
+			"width": 224,
+			"height": 240
+		},
+		{
+			"id": "lzr",
+			"type": "file",
+			"file": "refs/Liu Zhang Ren 2026.md",
+			"x": 976,
+			"y": 1570,
+			"width": 224,
+			"height": 240
+		}
+	],
+	"edges": [
+		{
+			"id": "e-curve-k1-g-k1",
+			"fromNode": "curve-k1",
+			"fromSide": "bottom",
+			"toNode": "g-k1",
+			"toSide": "top",
+			"label": "genus"
+		},
+		{
+			"id": "e-g-k1-group-k1",
+			"fromNode": "g-k1",
+			"fromSide": "bottom",
+			"toNode": "group-k1",
+			"toSide": "top",
+			"label": "group"
+		},
+		{
+			"id": "e-group-k1-attack-k1",
+			"fromNode": "group-k1",
+			"fromSide": "bottom",
+			"toNode": "attack-k1",
+			"toSide": "top",
+			"label": "attack"
+		},
+		{
+			"id": "e-attack-k1-verdict-k1",
+			"fromNode": "attack-k1",
+			"fromSide": "bottom",
+			"toNode": "verdict-k1",
+			"toSide": "top",
+			"label": "verdict"
+		},
+		{
+			"id": "e-curve-k2-g-k2",
+			"fromNode": "curve-k2",
+			"fromSide": "bottom",
+			"toNode": "g-k2",
+			"toSide": "top",
+			"label": "genus"
+		},
+		{
+			"id": "e-g-k2-group-k2",
+			"fromNode": "g-k2",
+			"fromSide": "bottom",
+			"toNode": "group-k2",
+			"toSide": "top",
+			"label": "group"
+		},
+		{
+			"id": "e-group-k2-attack-k2",
+			"fromNode": "group-k2",
+			"fromSide": "bottom",
+			"toNode": "attack-k2",
+			"toSide": "top",
+			"label": "attack"
+		},
+		{
+			"id": "e-attack-k2-verdict-k2",
+			"fromNode": "attack-k2",
+			"fromSide": "bottom",
+			"toNode": "verdict-k2",
+			"toSide": "top",
+			"label": "verdict"
+		},
+		{
+			"id": "e-curve-k3-g-k3",
+			"fromNode": "curve-k3",
+			"fromSide": "bottom",
+			"toNode": "g-k3",
+			"toSide": "top",
+			"label": "genus"
+		},
+		{
+			"id": "e-g-k3-group-k3",
+			"fromNode": "g-k3",
+			"fromSide": "bottom",
+			"toNode": "group-k3",
+			"toSide": "top",
+			"label": "group"
+		},
+		{
+			"id": "e-group-k3-attack-k3",
+			"fromNode": "group-k3",
+			"fromSide": "bottom",
+			"toNode": "attack-k3",
+			"toSide": "top",
+			"label": "attack"
+		},
+		{
+			"id": "e-attack-k3-verdict-k3",
+			"fromNode": "attack-k3",
+			"fromSide": "bottom",
+			"toNode": "verdict-k3",
+			"toSide": "top",
+			"label": "verdict"
+		},
+		{
+			"id": "e-curve-k4-g-k4",
+			"fromNode": "curve-k4",
+			"fromSide": "bottom",
+			"toNode": "g-k4",
+			"toSide": "top",
+			"label": "genus"
+		},
+		{
+			"id": "e-g-k4-group-k4",
+			"fromNode": "g-k4",
+			"fromSide": "bottom",
+			"toNode": "group-k4",
+			"toSide": "top",
+			"label": "group"
+		},
+		{
+			"id": "e-group-k4-attack-k4",
+			"fromNode": "group-k4",
+			"fromSide": "bottom",
+			"toNode": "attack-k4",
+			"toSide": "top",
+			"label": "attack"
+		},
+		{
+			"id": "e-attack-k4-verdict-k4",
+			"fromNode": "attack-k4",
+			"fromSide": "bottom",
+			"toNode": "verdict-k4",
+			"toSide": "top",
+			"label": "verdict"
+		},
+		{
+			"id": "e-curve-k5-g-k5",
+			"fromNode": "curve-k5",
+			"fromSide": "bottom",
+			"toNode": "g-k5",
+			"toSide": "top",
+			"label": "genus"
+		},
+		{
+			"id": "e-g-k5-group-k5",
+			"fromNode": "g-k5",
+			"fromSide": "bottom",
+			"toNode": "group-k5",
+			"toSide": "top",
+			"label": "group"
+		},
+		{
+			"id": "e-group-k5-attack-k5",
+			"fromNode": "group-k5",
+			"fromSide": "bottom",
+			"toNode": "attack-k5",
+			"toSide": "top",
+			"label": "attack"
+		},
+		{
+			"id": "e-attack-k5-verdict-k5",
+			"fromNode": "attack-k5",
+			"fromSide": "bottom",
+			"toNode": "verdict-k5",
+			"toSide": "top",
+			"label": "verdict"
+		},
+		{
+			"id": "e-k1-k2",
+			"fromNode": "curve-k1",
+			"fromSide": "right",
+			"toNode": "curve-k2",
+			"toSide": "left",
+			"label": "g 0 → 0: still a group",
+			"color": "#1240e0"
+		},
+		{
+			"id": "e-k2-k3",
+			"fromNode": "curve-k2",
+			"fromSide": "right",
+			"toNode": "curve-k3",
+			"toSide": "left",
+			"label": "g 0 → 1: last group; exponential DLP (classical)",
+			"color": "#ee3510"
+		},
+		{
+			"id": "e-k3-k4",
+			"fromNode": "curve-k3",
+			"fromSide": "right",
+			"toNode": "curve-k4",
+			"toSide": "left",
+			"label": "g 1 → 3: no group law (Hurwitz)",
+			"color": "#686c77"
+		},
+		{
+			"id": "e-k4-k5",
+			"fromNode": "curve-k4",
+			"fromSide": "right",
+			"toNode": "curve-k5",
+			"toSide": "left",
+			"label": "g 3 → 6",
+			"color": "#686c77"
+		},
+		{
+			"id": "e-verdict3-hinge",
+			"fromNode": "verdict-k3",
+			"fromSide": "bottom",
+			"toNode": "hinge",
+			"toSide": "top",
+			"label": "cut-off between k = 3 and k = 4"
+		},
+		{
+			"id": "e-verdict4-hinge",
+			"fromNode": "verdict-k4",
+			"fromSide": "bottom",
+			"toNode": "hinge",
+			"toSide": "top"
+		},
+		{
+			"id": "e-verdict3-2026",
+			"fromNode": "verdict-k3",
+			"fromSide": "bottom",
+			"toNode": "twist-text",
+			"toSide": "top",
+			"label": "2026 preprints (unrefereed)",
+			"color": "3"
+		},
+		{
+			"id": "e-twist-text",
+			"fromNode": "twist-file",
+			"fromSide": "right",
+			"toNode": "twist-text",
+			"toSide": "left",
+			"label": "claims"
+		},
+		{
+			"id": "e-twist-eth",
+			"fromNode": "twist-file",
+			"fromSide": "bottom",
+			"toNode": "eth",
+			"toSide": "top",
+			"label": "spark"
+		},
+		{
+			"id": "e-eth-btc",
+			"fromNode": "eth",
+			"fromSide": "right",
+			"toNode": "btc",
+			"toSide": "left",
+			"label": "engine"
+		},
+		{
+			"id": "e-btc-akshima",
+			"fromNode": "btc",
+			"fromSide": "right",
+			"toNode": "akshima",
+			"toSide": "left"
+		},
+		{
+			"id": "e-text-akshima",
+			"fromNode": "twist-text",
+			"fromSide": "bottom",
+			"toNode": "akshima",
+			"toSide": "top"
+		},
+		{
+			"id": "e-text-kaarelson",
+			"fromNode": "twist-text",
+			"fromSide": "bottom",
+			"toNode": "kaarelson",
+			"toSide": "top"
+		},
+		{
+			"id": "e-text-lzr",
+			"fromNode": "twist-text",
+			"fromSide": "bottom",
+			"toNode": "lzr",
+			"toSide": "top"
+		},
+		{
+			"id": "e-btc-lzr",
+			"fromNode": "btc",
+			"fromSide": "bottom",
+			"toNode": "lzr",
+			"toSide": "bottom",
+			"label": "conditional on"
+		}
+	]
+}

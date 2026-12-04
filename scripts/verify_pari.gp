@@ -79,8 +79,8 @@ first = 0; forprime (s = 2^255, q, if (s % 3 == 1 && isprime(ellcard(cubic(s)) /
 good += check("2^255 + 1625 is the smallest prime > 2^255 with p = 1 (mod 3) and #E/9 prime", first == q);
 
 {tw = factor(2*q + 2 - N, 10^7);
-good += check("Fermat-255: twist order = 7 * 13 * 103 * 229 * c with c composite, 234 bits (twist security not established)",
-  vecextract(tw[, 1]~, "1..4") == [7, 13, 103, 229] && #tw~ == 5 && #binary(tw[5, 1]) == 234 && !isprime(tw[5, 1]));}
+good += check("Fermat-255: twist order = 7 * 13 * 103 * 229 * c, each prime once, c composite of 234 bits with no prime factor below 10^7 (twist security not established)",
+  #tw~ == 5 && vecextract(tw[, 1]~, "1..4") == [7, 13, 103, 229] && tw[, 2]~ == [1, 1, 1, 1, 1] && #binary(tw[5, 1]) == 234 && !isprime(tw[5, 1]));}
 
 print(if (good == 18, "ALL OK (18/18)", Str("FAILED: ", good, "/18 checks passed")));
 quit(good != 18);

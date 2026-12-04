@@ -1,0 +1,15 @@
+# Table of contents
+format: jb-book
+root: intro
+parts:
+  - caption: The Fermat family
+    numbered: true
+    chapters:
+      - file: k1-line
+      - file: k2-circle
+      - file: k3-cubic
+      - file: k-ge-4
+      - file: attacks-and-security
+  - caption: Back matter
+    chapters:
+      - file: references

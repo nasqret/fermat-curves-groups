@@ -393,6 +393,7 @@ function frame() {
   if (kk) {
     const g = (kk - 1) * (kk - 2) / 2, s = `k = ${kk}   genus ${g}`, size = clamp(W / 52, 11, 15);
     ctx.save(); ctx.font = font(size, 'ui'); ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+    ctx.lineWidth = Math.max(3, size * .3); ctx.lineJoin = 'round'; ctx.strokeStyle = C.paper; ctx.strokeText(s, W - 12, 12);
     ctx.fillStyle = kColour(kk); ctx.fillText(s, W - 12, 12); ctx.restore();
   }
   if (inv) invert();

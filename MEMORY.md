@@ -31,13 +31,26 @@ Durable facts for whoever works on this next, human or agent. Details live in FA
 - **The published artifact.**
   - Slug `63331a22-50bd-45f4-be3f-c2855fe68c86`, URL https://claude.ai/artifact/DFUdLH4LKAERCFzVFiEWtD.
   - Private (owner only).
-  - Republish with `publish_files`: the same five files, with the live version as `base_version`.
+  - Republish with `publish_files`: every file under `infographic/` (22: five code files, `favicon.svg`, `og.png`, `fonts/`), with the live version as `base_version`.
 - **The hero.** An original character: a black-ink stick figure with a vermilion scarf. Only the style is borrowed from Alan Becker (dynamic stick-figure fights), never his characters.
+
+## Public page
+
+- **Where.** The user's homesite is a DokuWiki at https://bnaskrecki.faculty.wmi.amu.edu.pl. The page goes to https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/.
+- **Build.** `make site` → `dist/fermat/`; the user uploads it.
+- **Rules.**
+  - No third-party requests: the fonts are self-hosted by `scripts/fetch_fonts.py`; rerun it after adding text in a new script.
+  - No links to the private repository.
+  - Regenerate the share image with `scripts/make_og.py` when the stage changes.
+- **Credits.** The footer credits Alan Becker as inspiration, with a no-affiliation sentence. Keep his name out of the title, the description and the share card.
 
 ## Tooling and repository
 
 - **Sage.** The `sage` launcher exists but the app is missing, so use PARI/GP (`gp`) instead.
 - **LaTeX.** Needs `/Library/TeX/texbin` on PATH; the Makefile adds it.
-- **Screenshots.** Headless Chrome needs `--virtual-time-budget`. zsh does not word-split `$VAR` in `for` loops, so list values literally.
+- **Screenshots.**
+  - Headless Chrome needs `--virtual-time-budget`.
+  - zsh does not word-split `$VAR` in `for` loops, so list values literally.
+  - On macOS headless Chrome will not make a window narrower than 500 px. For 360 px, screenshot a page holding a 360 px iframe, served over http (`python3 -m http.server --directory dist`; port 8765 may already be taken by an older server).
 - **GitHub.** The repository `nasqret/fermat-curves-groups` is private. Never change its visibility or add a license without the user's decision.
 - **This user's documentation standard.** Memory, journal and plan files; an Obsidian vault; a Jupyter Book; compilable artifacts; a local git repository; a private GitHub repository.

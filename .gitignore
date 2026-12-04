@@ -1,5 +1,6 @@
-# build output (regenerate with make book / make pdf); tex/fermat-groups.pdf is kept on purpose
+# build output (regenerate with make book / make pdf / make site); tex/fermat-groups.pdf is kept on purpose
 book/_build/
+dist/
 tex/*.aux
 tex/*.log
 tex/*.fls

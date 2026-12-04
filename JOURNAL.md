@@ -66,7 +66,7 @@ The user pointed to ePrint 2026/3020. Sources read:
 What these sources claim (as the preprints present them):
 - **The trigger.** Claimed refutations of ETH in October 2026: OpenAI; Claude (Anthropic) independently; Mazor–Pass.
 - **The first ECDLP claim.** Akshima et al. (v0.1 dated 28 Oct 2026) claim ECDLP over F_p in expected time 2^{O(b/(log b)^{1/4})}.
-- **Follow-ups.** Kaarelson claims p^{2/m+o(1)}. Liu–Zhang–Ren claim a deterministic 2^{O(b/√(log log b))}, conditional on OpenAI's construction.
+- **More claims.** Kaarelson claims p^{2/m+o(1)}. Liu–Zhang–Ren claim a deterministic 2^{O(b/√(log log b))}, conditional on OpenAI's construction.
 - **The authors' own crossover estimate.** About 2^{2^{10^{15}}}, so it has no effect on deployed curves.
 
 My first pass had "corrected" the user's draft to "only exponential attacks". That reflected the literature up to mid-2026 and is superseded. What changed:
@@ -80,5 +80,37 @@ My first pass had "corrected" the user's draft to "only exponential attacks". Th
 
 ### Published
 
-- The infographic artifact, v1 to v3: https://claude.ai/artifact/DFUdLH4LKAERCFzVFiEWtD (private).
+- The infographic artifact, v1 to v4: https://claude.ai/artifact/DFUdLH4LKAERCFzVFiEWtD (private).
 - The git history begins with this state; the GitHub repository is private.
+
+### The public page (/fermat)
+
+The user wants the page on their homesite under /fermat, and asked whether the page should name its inspiration.
+- **Credit.** It is not a legal requirement: a style is not protected, and nothing of Alan Becker's was copied. It is still the
+  honest and usual thing to do, since the brief named him. The footer now does four things:
+  - says the style is inspired by his stick-figure animations;
+  - links his channel;
+  - says the character and the scenes are original;
+  - says the page is not affiliated with or endorsed by him.
+
+  His name stays out of the title, the description and the share card.
+- **No third-party requests.**
+  - Loading Google Fonts sends every visitor's IP address to Google, which LG München I found unlawful without consent (January 2022).
+  - The fonts are now self-hosted, with their OFL licences.
+  - `scripts/fetch_fonts.py` keeps every subset that covers a character the page uses.
+- **Share card.** `og.png` (1200 × 630) is the page's own frame at t = 86.6, rendered by `scripts/make_og.py`. The Open Graph and
+  canonical tags point at https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/.
+- **Public wording.**
+  - The link to the private repository is gone, since visitors would get a 404.
+  - A dated status line says the 2026 results are unrefereed claims.
+  - The lede now says square-root attacks were the best known "against well-chosen curves".
+- **Fixes from the two agents' reports.**
+  - The Euclid unit is "bit operations" in FACTS.md, the book, the note and the vault.
+  - The caption no longer suggests that Kaarelson came after Akshima et al.
+  - The PARI twist-order check now verifies the exponents (still 18/18).
+  - The corner label has a halo.
+- **Bundle.**
+  - `make site` builds `dist/fermat/` and `dist/fermat.zip`, 22 files.
+  - Checked over a local HTTP server at 1280 px, and in real 360 px iframes, because headless Chrome on macOS will not make a window narrower than 500 px.
+  - All checks pass, the book builds, and the PDF has 12 pages.
+- The artifact was republished as v4. The upload itself is the user's step.

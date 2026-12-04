@@ -47,6 +47,15 @@ Requirements:
 
 The infographic needs only a browser.
 
+## Public page
+
+`make site` builds `dist/fermat/` and `dist/fermat.zip`. Upload the contents of `dist/fermat/` into a folder `fermat/` in the
+web root of the homesite, next to `doku.php`, by SFTP or SSH. The DokuWiki media manager cannot do this, because it rejects
+`.html` and `.js` files.
+- **No third-party requests.** The fonts are self-hosted, with their SIL Open Font License files (`scripts/fetch_fonts.py`).
+- **Share card.** `og.png` is rendered by the page itself (`scripts/make_og.py`).
+- **Fixed address.** The canonical and share URLs in `infographic/index.html` assume https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/.
+
 ## Results worth knowing (all verified in code)
 
 - **Why k ≥ 4 has no group.** A curve carries an algebraic group law only if its genus is 0 or 1. The genus of x^k + y^k = 1 is (k − 1)(k − 2)/2, which is at most 1 exactly when k ≤ 3. For genus ≥ 2:
@@ -61,7 +70,7 @@ The infographic needs only a browser.
 
 - **October 2026, the trigger.** OpenAI claimed a refutation of the Exponential Time Hypothesis; Akshima et al. also cite an independent one by Claude (Anthropic).
 - **The first ECDLP claim.** Building on this, Akshima et al. (Ruhr-Universität Bochum, MPI-SP) claim discrete logarithms on elliptic curves over b-bit prime fields in expected time 2^{O(b/(log b)^{1/4})}.
-- **Two follow-ups.** Kaarelson claims p^{2/m+o(1)} for every fixed m. Liu, Zhang and Ren ([ePrint 2026/3020](https://eprint.iacr.org/2026/3020)) claim a deterministic p^{o(1)} algorithm, conditional on OpenAI's construction.
+- **Two more claims.** Kaarelson claims p^{2/m+o(1)} for every fixed m. Liu, Zhang and Ren ([ePrint 2026/3020](https://eprint.iacr.org/2026/3020)) claim a deterministic p^{o(1)} algorithm, conditional on OpenAI's construction.
 - **The authors' own crossover estimate.** Akshima et al. put the crossover with Pollard ρ near group orders 2^{2^{10^{15}}}, so no deployed curve is affected.
 
 These are unrefereed preprints and are not verified here. The infographic's last chapter stages them as a plot twist.

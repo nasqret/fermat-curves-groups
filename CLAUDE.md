@@ -15,14 +15,16 @@ Read these first:
 - **Keep the 2026 subexponential-ECDLP claims attributed and hedged.** They are unrefereed preprints; see FACTS.md, "The 2026 twist".
 - **After changing the infographic:**
   1. run `make check-js`;
-  2. screenshot a few `?t=` values in headless Chrome, at desktop width and at 360 px;
+  2. screenshot a few `?t=` values in headless Chrome, at desktop width and at 360 px (use a 360 px iframe: see MEMORY.md);
   3. republish the artifact (see MEMORY.md);
-  4. add an entry to JOURNAL.md.
+  4. add an entry to JOURNAL.md;
+  5. if the public page is live, run `make site` and tell the user to re-upload `dist/fermat/`.
+- **The infographic is meant for a public page** (/fermat on the user's homesite). Keep it free of third-party requests and of links to the private repository.
 - **Keep the repository private.** Do not change its visibility or add a license without the user's decision.
 - Never commit secrets.
 
 ## Commands
 
-`make test | facts | pari | check-js | book | pdf | check | all | clean`
+`make test | facts | pari | check-js | book | pdf | site | check | all | clean`
 
 `check` runs `test`, `facts`, `pari` and `check-js`; `all` runs `check`, then builds the book and the PDF.
