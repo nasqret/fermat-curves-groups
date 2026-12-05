@@ -268,7 +268,7 @@ const CAP = [
   [55.5, 57.0, 'more exponent, more security?'], [57.2, 59.4, '$k = 4$: the curve closes up, genus $3$'],
   [59.4, 61.0, 'a line through $P$ and $Q$'], [61.0, 62.6, 'has two more points $R_1, R_2$ (here complex)'],
   [62.6, 64.4, 'Bézout: $4 = 2 + 2$. No canonical third point, no group law'], [64.4, 66.3, 'genus $(k-1)(k-2)/2 = 3$ holes'],
-  [66.3, 68.4, 'genus $g \\geq 2$: only 96 symmetries, a group needs one per point'], [68.6, 70.8, '$k = 5$: genus $6$'],
+  [66.3, 68.4, 'genus $g \\geq 2$: finitely many symmetries, but a group needs one per point'], [68.6, 70.8, '$k = 5$: genus $6$'],
   [70.8, 72.2, 'two points in, three candidates out'], [72.2, 73.9, 'the group survives only in the Jacobian'],
   [73.9, 76.0, 'back to the only exponent that works'], [76.0, 77.2, '$k = 3$: the elliptic curve'],
   [80.5, 84.35, '$g \\leq 1 \\iff k \\leq 3$, and genus $1$ is the hard one'],

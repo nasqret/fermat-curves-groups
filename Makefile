@@ -42,6 +42,8 @@ site: check-js
 	rm -rf dist/fermat dist/fermat.zip    # keep dist/fermat-curve-fight.mp4 (make video)
 	mkdir -p dist/fermat
 	rsync -a --exclude '.DS_Store' infographic/ dist/fermat/
+	@if [ -f dist/fermat-curve-fight.mp4 ]; then ln -f dist/fermat-curve-fight.mp4 dist/fermat/; \
+	else echo "note: no dist/fermat-curve-fight.mp4 (make video), so the page's video link will not resolve"; fi
 	cd dist && zip -qrX fermat.zip fermat
 	@echo "built dist/fermat/ ($$(find dist/fermat -type f | wc -l | tr -d ' ') files) and dist/fermat.zip"
 
