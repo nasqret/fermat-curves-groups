@@ -31,5 +31,8 @@ papers in full, watch the crossover estimates, undisclosed attacks) are the firs
 - [ ] After any change to `FACTS.md`, re-sync the vault: every note's `source` names a `FACTS.md` heading.
 - [x] The rebuilt lab and the TeX typesetting are on the public page (redeployed 4 December 2026).
 - [x] Re-render the video for X with `make video` (done on 4 December 2026: 101.4 s, 39 MiB).
+- [x] Redeploy, and re-render the video, with the corrected genus caption (5 December 2026: genus $g \geq 2$
+  has finitely many automorphisms; $96$ is the Fermat quartic's own count). The video is on the page too, linked from
+  the footer.
 
 [[Journal]] · [[00 Map of Content]]

@@ -62,6 +62,9 @@ Durable facts for whoever works on this next, human or agent. Details live in FA
 - **Video.** `make video` → `dist/fermat-curve-fight.mp4` (for X: 1920 × 1080, 60 fps, H.264, a title card and an end card), rendered frame by frame by `scripts/export_video.py`.
   - It needs about 1 GiB of free disk while it renders: the headless browser's cache grows with the frames.
   - It writes to a `.part` file and renames it at the end, so a failed render keeps the old video.
+  - It is on the public page too (since 5 December 2026). `make site` hard-links it into `dist/fermat/`, so
+    `make deploy` uploads it. The footer links it by absolute URL, because the artifact cannot hold the file (over
+    32 MiB). Re-render it after any change to a caption or scene, or the page and the video disagree.
 - **Rules.**
   - No third-party requests: the text fonts are self-hosted by `scripts/fetch_fonts.py` (rerun it after adding text
     in a new script), and KaTeX by `scripts/fetch_katex.py`.

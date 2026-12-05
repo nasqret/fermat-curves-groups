@@ -45,4 +45,12 @@ repo). In the vault:
   STIX Two Text is gone.
 - **The video for X** was re-rendered with the LaTeX formulas, once disk space was freed: 101.4 s, 39 MiB.
 
+## 5 December 2026: the genus caption
+
+- A reader caught the animation's caption "genus $g \geq 2$: only 96 symmetries". $96 = 6 \cdot 4^2$ is the Fermat
+  quartic's own automorphism count over $\mathbb{C}$. A curve of genus $g \geq 2$ can have up to $84(g - 1)$ (Hurwitz,
+  characteristic $0$), and the Klein quartic has $168$. The caption now says only what holds for every curve of genus
+  $g \geq 2$: finitely many symmetries, but a group needs one per point. The number stays on the $k = 4$ card.
+- The video was re-rendered with the new caption. It is now on the public page as well, linked from the footer.
+
 [[Plan]] · [[Open questions]] · [[00 Map of Content]]

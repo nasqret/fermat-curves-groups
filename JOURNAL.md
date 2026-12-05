@@ -261,3 +261,33 @@ file's index.
 - The cards, captions and labels show the LaTeX formulas.
 - Flash check: 12 impact flashes, each at most 5 frames long, never more than 2 in any one second (the guideline
   allows 3).
+
+## 2026-12-05
+
+### A reader's correction: "only 96 symmetries"
+
+A reader asked what the animation meant by "genus $g \geq 2$: only 96 symmetries": a curve of genus $g \geq 2$ can
+have up to $84(g - 1)$ automorphisms, and $g = 3$ attains it (the Klein quartic, 168). The reader was right.
+- **What was wrong.** The caption at 66.3–68.4 s attached the Fermat quartic's own count, $|\mathrm{Aut}| = 6k^2 = 96$
+  over $\mathbb{C}$, to every curve of genus $g \geq 2$. FACTS.md, the k = 4 card ($96 \le 84(g - 1) = 168$), the
+  book and the LaTeX note were already right; only the caption was wrong.
+- **The fix.** The caption now states only the general fact, true in every characteristic: "genus $g \geq 2$:
+  finitely many symmetries, but a group needs one per point". With "(96 here)" added, the caption was about 80
+  characters long, and at 360 px it shrank below the other captions. The number stays on the k = 4 card.
+- **Checks.** `make tex` (texpaths.js is byte-identical) and `make check-js` pass. Screenshots at 360 and 800 px
+  show no missing formula, no external request and no console problem.
+- **The video, re-rendered** once the user had freed disk space: 6082 frames, 101.37 s, 39.4 MiB, rendered in 124 s.
+  A frame at 68.6 s shows the new caption.
+- **The video on the page.** At the user's request, the video is now on the website.
+  - `make site` hard-links `dist/fermat-curve-fight.mp4` into `dist/fermat/`, so `make deploy` uploads it.
+  - The footer links it. The link is absolute, because the artifact cannot hold a 39 MiB file (its limit is 32 MiB a file).
+- **Checks.** A sweep of the whole timeline every 1/30 s found no error and no missing formula. Footer screenshots at
+  1280 and 360 px look right, with no external request and no console problem.
+- **Published.**
+  - The private artifact is at version 8.
+  - The commit `a418872` is pushed.
+  - With the user's go-ahead, `/fermat` was redeployed.
+    - All 42 files on the server, the video included, are byte-identical to the build.
+    - The video is served as `video/mp4` with byte ranges, so a browser can seek in it.
+    - A live render in headless Chrome requests only the homesite, typesets 162 formulas with KaTeX, misses no
+      canvas formula and logs nothing.

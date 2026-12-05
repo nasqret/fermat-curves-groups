@@ -59,10 +59,11 @@ web root of the homesite, next to `doku.php`, by SFTP or SSH. The DokuWiki media
   (`scripts/fetch_fonts.py`), and so is KaTeX (`scripts/fetch_katex.py`).
 - **Share card.** `og.png` is rendered by the page itself (`scripts/make_og.py`).
 - **Live.** The page is at https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/. `make deploy` uploads it when the untracked `.deploy.mk` names the target.
-- **Video.** `make video` renders `dist/fermat-curve-fight.mp4` for X:
+- **Video.** `make video` renders `dist/fermat-curve-fight.mp4`, for X and for the page:
   - 1920 × 1080, 60 fps, H.264 High, BT.709, no audio;
   - rendered frame by frame from the page's own engine;
-  - a title card at the start and an end card at the close.
+  - a title card at the start and an end card at the close;
+  - `make site` adds it to `dist/fermat/` when it exists, and the page's footer links it.
 - **Fixed address.** The canonical and share URLs in `infographic/index.html` assume https://bnaskrecki.faculty.wmi.amu.edu.pl/fermat/.
 
 ## Results worth knowing (all verified in code)

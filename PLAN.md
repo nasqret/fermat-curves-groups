@@ -14,7 +14,7 @@
   - a finite-field lab that draws lines over F_p as wrapped stripes (rebuilt on 2026-12-04);
   - every formula typeset by TeX: KaTeX on the page, LaTeX outlines in the animation (`make tex`);
   - render-tested at 1280 px and 360 px, light and dark;
-  - published as a private artifact (v6)
+  - published as a private artifact (v8)
 - [x] Jupyter Book `book/`: six chapters and references, executed on every build
 - [x] LaTeX note `tex/fermat-groups.tex`: 12 pages
 - [x] Obsidian vault `vault/`: Map of Content, notes, canvas, link-checked
@@ -37,6 +37,8 @@
    - Redeployed on 2026-12-04 with the rebuilt lab and the TeX typesetting (the user's go-ahead).
    - The video for X: `make video` → `dist/fermat-curve-fight.mp4`. Still to check: the share preview once the link is posted.
    - Re-rendered on 2026-12-04 with the TeX formulas: 101.4 s, 39 MiB. A render needs about 1 GiB of free disk.
+   - 2026-12-05: the genus caption is corrected (a reader's catch: "only 96 symmetries"). The video is re-rendered,
+     and with the user's go-ahead both are live; the page's footer links the video, which `make site` now bundles.
    - Decided on 2026-12-04: the repository is public and the page links it; the credits say the page was made with the help of Claude; the address is confirmed.
 7. **Sharing.**
    - The repository is public. The artifact stays private: it is the owner's preview.
